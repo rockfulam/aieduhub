@@ -35,7 +35,7 @@ jobs:
             const extractField = (label) => {
               const regex = new RegExp(`### ${label}\\s+([\\s\\S]*?)(?=###|$)`);
               const match = issueBody.match(regex);
-              return match ? match.trim() : '';
+              return match ? match[1].trim() : '';
             };
 
             const author = extractField('作者 \\/ 學校名稱') || issue.user.login;
