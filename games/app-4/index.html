@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>海嘯成因實驗室｜中學地理 · 機會與風險</title>
+<style>
+  :root{
+    --bg:#0b1e2d; --panel:#123047; --panel2:#0f2739; --sea:#1e6fb0;
+    --land:#c9a26b; --accent:#ff7a45; --accent2:#39d0b0; --ink:#eaf3fb; --muted:#9fb8cc;
+    --good:#39d0b0; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:linear-gradient(180deg,#081826,#0b1e2d); color:var(--ink); line-height:1.55; padding-bottom:40px;}
+  header{padding:16px 16px 8px; text-align:center;}
+  header h1{margin:0; font-size:22px; letter-spacing:.5px;}
+  header .sub{color:var(--muted); font-size:13px; margin-top:4px;}
+  .badge{display:inline-block; background:var(--panel); color:var(--accent2); border:1px solid #1f4d6b;
+    font-size:12px; padding:2px 10px; border-radius:999px; margin:6px 3px 0;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 12px;}
+  .card{background:var(--panel); border:1px solid #1c425d; border-radius:14px; padding:14px; margin:12px 0;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);}
+  .card h2{margin:0 0 8px; font-size:16px; color:var(--accent);}
+  canvas{width:100%; height:auto; display:block; background:#0a2233;
+    border-radius:10px; border:1px solid #16374f; touch-action:none;}
+  .causes{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:10px 0;}
+  @media(min-width:560px){ .causes{grid-template-columns:repeat(4,1fr);} }
+  .cause{border:2px solid #1c425d; background:var(--panel2); color:var(--ink); border-radius:12px;
+    padding:10px 8px; font-size:13px; font-weight:700; cursor:pointer; text-align:center; line-height:1.3;}
+  .cause .ic{font-size:20px; display:block; margin-bottom:2px;}
+  .cause.sel{border-color:var(--accent); background:#1a3a52;}
+  .cause[data-c="quake"].sel{border-color:#4aa8e8;}
+  .cause[data-c="plate"].sel{border-color:#39d0b0;}
+  .cause[data-c="volcano"].sel{border-color:#ff6b35;}
+  .cause[data-c="landslide"].sel{border-color:#d3a24a;}
+  .causeDesc{font-size:13px; color:var(--muted); background:var(--panel2); border-left:3px solid var(--accent);
+    padding:8px 10px; border-radius:6px; margin-bottom:8px;}
+  .controls{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  button{flex:1 1 auto; min-width:120px; border:none; border-radius:10px; padding:12px 14px; font-size:15px;
+    font-weight:700; color:#fff; cursor:pointer; transition:transform .05s, filter .15s;}
+  button:active{transform:scale(.97);}
+  .b-trigger{background:var(--accent);}
+  .b-reset{background:#3a5a72;}
+  .b-toggle{background:#274a63; font-weight:600;}
+  .b-toggle.on{background:var(--accent2); color:#06231d;}
+  .meters{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+  .meter{background:var(--panel2); border:1px solid #16374f; border-radius:10px; padding:8px 10px;}
+  .meter .k{font-size:12px; color:var(--muted);}
+  .meter .v{font-size:18px; font-weight:800; margin-top:2px;}
+  .v.bad{color:var(--bad);} .v.good{color:var(--good);} .v.warn{color:var(--accent);}
+  .legend{font-size:12px; color:var(--muted); margin-top:8px; display:flex; flex-wrap:wrap; gap:12px;}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px;}
+  .steps{font-size:14px;} .steps li{margin:7px 0;} .steps b{color:var(--accent2);}
+  .quiz .q{margin:12px 0;} .quiz .q .qt{font-weight:700; margin-bottom:6px;}
+  .opt{display:block; width:100%; text-align:left; background:var(--panel2); border:1px solid #16374f;
+    border-radius:10px; padding:10px 12px; margin:6px 0; color:var(--ink); font-size:14px; cursor:pointer; font-weight:500;}
+  .opt:hover{border-color:#2a5e7f;}
+  .opt.correct{background:rgba(57,208,176,.18); border-color:var(--good);}
+  .opt.wrong{background:rgba(255,107,107,.15); border-color:var(--bad);}
+  .explain{font-size:13px; color:var(--muted); margin-top:4px; display:none;} .explain.show{display:block;}
+  .score{font-size:15px; font-weight:800; margin-top:8px;}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:18px; padding:0 12px;}
+  .hint{font-size:12px; color:var(--muted);}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 海嘯成因實驗室</h1>
+  <div class="sub">選擇不同成因 → 觀察地質元素與波浪顏色變化 · 淺水效應與海岸風險管理</div>
+  <div>
+    <span class="badge">適用學段：中學</span>
+    <span class="badge">科目：地理</span>
+    <span class="badge">DSE 必修單元：機會與風險</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>① 互動水槽模擬</h2>
+    <div class="hint">先選「成因」，再按下方觸發鍵，觀察不同機制引發海嘯的過程與波浪顏色差異。</div>
+    <div class="causes" id="causes">
+      <div class="cause sel" data-c="quake"><span class="ic">⛰️</span>海底地震<br>（逆斷層抬升）</div>
+      <div class="cause" data-c="plate"><span class="ic">🧱</span>板塊移動<br>（聚斂邊界隱沒）</div>
+      <div class="cause" data-c="volcano"><span class="ic">🌋</span>海底火山<br>爆發</div>
+      <div class="cause" data-c="landslide"><span class="ic">🏔️</span>海底山泥<br>傾瀉</div>
+    </div>
+    <div class="causeDesc" id="causeDesc"></div>
+    <canvas id="tank" width="820" height="400"></canvas>
+    <div class="controls">
+      <button class="b-trigger" id="btnQuake">▶ 觸發成因</button>
+      <button class="b-toggle" id="btnReef">🌿 加裝防波措施（海綿／紅樹林）</button>
+      <button class="b-reset" id="btnReset">↺ 重置</button>
+    </div>
+    <div class="meters">
+      <div class="meter"><div class="k">深海區波高</div><div class="v" id="mDeep">—</div></div>
+      <div class="meter"><div class="k">近岸波高（淺水放大）</div><div class="v warn" id="mShore">—</div></div>
+      <div class="meter"><div class="k">受淹沒建築物</div><div class="v" id="mFlood">0 / 0</div></div>
+      <div class="meter"><div class="k">海岸風險等級</div><div class="v" id="mRisk">低</div></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--sea)"></i>海水</span>
+      <span><i style="background:var(--land)"></i>陸地／建築</span>
+      <span><i style="background:var(--accent2)"></i>防波措施</span>
+      <span><i style="background:#ff6b35"></i>岩漿／火山灰</span>
+      <span><i style="background:#d3a24a"></i>滑動沉積物</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>② 原理講解（配合演示）</h2>
+    <ol class="steps">
+      <li><b>成因：</b>海嘯主要由<b>海底地震</b>（板塊聚斂邊界的逆斷層 Thrust Fault）、<b>海底火山爆發</b>或<b>海底山泥傾瀉</b>引起，令海床／水體在短時間內出現<b>垂直位移</b>，把大量海水推起。</li>
+      <li><b>深海不易察覺：</b>在深海區海嘯<b>波長極長、波幅很低</b>（往往不足 1 米），開揚海域的船隻甚至感覺不到。</li>
+      <li><b>淺水效應（Shoaling）：</b>當波浪推進至<b>大陸棚淺水斜坡</b>，因底部摩擦減速、能量集中，<b>波高急劇上升</b>，可形成數米至數十米巨浪衝上陸地。</li>
+      <li><b>風險管理：</b>沿岸<b>防波堤、紅樹林／沿岸林帶</b>可削弱波浪能量、減少淹沒範圍；配合<b>預警系統與疏散演習</b>是 DSE「管理風險」的考核重點。</li>
+    </ol>
+    <div class="hint">💡 課堂建議：分別用四種成因各跑一次（注意波浪顏色不同），再「加裝防波措施」重跑，對比房屋受淹程度，帶出緩解措施的效益。</div>
+  </div>
+
+  <div class="card quiz">
+    <h2>③ 自我檢視（DSE 風格）</h2>
+    <div id="quizBox"></div>
+    <div class="score" id="quizScore"></div>
+  </div>
+
+</div>
+
+<footer>
+  香港學界 AI 教育共學平台 · 中學地理互動作品｜模型為教學簡化示意，波高與速度經比例放大以便觀察。
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var canvas = document.getElementById('tank');
+  if(!canvas || !canvas.getContext){ return; }
+  var ctx = canvas.getContext('2d');
+
+  // ---------- 淺水方程水槽模擬（staggered grid） ----------
+  var N = 280, dx = 0.05, g = 9.81, dt = 0.006, substeps = 4;
+  var shoreStart = Math.floor(N*0.70);
+
+  var D = new Array(N);
+  function buildDepth(){
+    for(var i=0;i<N;i++){
+      var f=i/N;
+      if(f<0.50) D[i]=1.0;
+      else if(f<0.70){ var t=(f-0.50)/0.20; D[i]=1.0*(1-t)+0.06*t; }
+      else D[i]=0.0;
+    }
+  }
+  buildDepth();
+
+  var eta=new Array(N).fill(0), u=new Array(N+1).fill(0);
+  var bedDelta=new Array(N).fill(0);   // 海床垂直位移（正值=抬升，令水深變淺）
+  var prevBed=new Array(N).fill(0);    // 上一幀海床位移，用作移動海底源項
+  var reefOn=false, reefLo=Math.floor(N*0.58), reefHi=Math.floor(N*0.69);
+
+  var iF=Math.floor(N*0.16);           // 斷層線位置
+  var volcCell=Math.floor(N*0.27);     // 海底火山位置
+  var slideLo=Math.floor(N*0.50), slideHi=Math.floor(N*0.68); // 山泥傾瀉斜坡區
+
+  var buildings=[];
+  function buildBuildings(){
+    buildings=[];
+    for(var k=0;k<6;k++){ var idx=shoreStart+4+k*6; if(idx<N-2) buildings.push({i:idx,h:26+((k*13)%22),flooded:false}); }
+  }
+  buildBuildings();
+
+  var cause='quake';
+  var running=false, bedCur=0, bedTarget=0, bedRate=0;
+  var slidePhase=-1;                   // 山泥傾瀉動畫進度 0..1，-1=未開始
+  var particles=[];
+  var peakShore=0, peakDeep=0;
+
+  var causeColors={
+    quake:{w1:'#3a9bd6',w2:'#0c3a63',surf:'#bfe6ff',name:'海底地震（逆斷層）'},
+    plate:{w1:'#2fb8a0',w2:'#0a4d47',surf:'#b8fff0',name:'板塊移動（聚斂隱沒）'},
+    volcano:{w1:'#d9534f',w2:'#5a1a12',surf:'#ffcaa0',name:'海底火山爆發'},
+    landslide:{w1:'#c79a5b',w2:'#4a3418',surf:'#f0d9a8',name:'海底山泥傾瀉'}
+  };
+  var causeText={
+    quake:'逆斷層令海床沿斷層線突然垂直抬升（岩層位移），把上方海水推起形成海嘯。波浪呈藍色。',
+    plate:'板塊在聚斂邊界互相擠壓，一邊隱沒、一邊被推高，海床突然錯動引發海嘯。波浪呈青綠色。',
+    volcano:'海底火山猛烈爆發，岩漿與氣體衝擊水體、火山口塌陷，激起波浪。波浪呈紅橙色。',
+    landslide:'大陸棚斜坡上的沉積物突然大規模滑落，排開海水產生海嘯。波浪呈泥褐色。'
+  };
+
+  function Deff(i){ return Math.max(0, D[i]-bedDelta[i]); }
+
+  function reset(){
+    eta.fill(0); u.fill(0); bedDelta.fill(0); prevBed.fill(0);
+    buildDepth(); buildBuildings();
+    peakShore=0; peakDeep=0; running=false; bedCur=0; bedTarget=0; bedRate=0; slidePhase=-1; particles.length=0;
+  }
+
+  function injectGauss(center,amp,w){
+    for(var i=0;i<N;i++){ var d=(i-center)/w; eta[i]+=amp*Math.exp(-d*d); }
+  }
+
+  function trigger(){
+    running=true;
+    if(cause==='quake'){ bedTarget=0.24; bedRate=1.4; }          // 快速snap抬升
+    else if(cause==='plate'){ bedTarget=0.22; bedRate=0.55; }    // 較慢的板塊錯動
+    else if(cause==='volcano'){
+      injectGauss(volcCell,0.30,12);                             // 爆發脈衝
+      bedTarget=0.0; bedRate=0;
+      spawnMagma(); spawnAsh();
+    }
+    else if(cause==='landslide'){ slidePhase=0; bedTarget=0; bedRate=0; }
+  }
+
+  // ---------- 粒子 ----------
+  function W(){return canvas.width;} function H(){return canvas.height;}
+  var geom={};
+  function computeGeom(){
+    geom.topPad=24; geom.bottomPad=20;
+    geom.seaLevel=geom.topPad+H()*0.30;
+    geom.depthScale=(H()-geom.seaLevel-geom.bottomPad)/1.05;
+    geom.etaScale=geom.depthScale*0.95;
+    geom.cw=W()/N;
+  }
+  computeGeom();
+  function bedYat(i){ return geom.seaLevel + Deff(i)*geom.depthScale; }
+
+  function spawnMagma(){
+    var x=volcCell*geom.cw, y=bedYat(volcCell);
+    for(var k=0;k<40;k++){
+      particles.push({x:x+(Math.random()-0.5)*geom.cw*4, y:y, vx:(Math.random()-0.5)*1.2,
+        vy:-(2.5+Math.random()*3.5), life:0, max:60+Math.random()*40, size:2+Math.random()*3,
+        type:'magma', col: Math.random()<0.5?'#ff6b35':'#ffd23f'});
+    }
+  }
+  function spawnAsh(){
+    var x=volcCell*geom.cw, y=bedYat(volcCell);
+    for(var k=0;k<26;k++){
+      particles.push({x:x+(Math.random()-0.5)*geom.cw*6, y:y, vx:(Math.random()-0.5)*0.8,
+        vy:-(0.8+Math.random()*1.4), life:0, max:120+Math.random()*60, size:4+Math.random()*5,
+        type:'ash', col:'#8a8f96'});
+    }
+  }
+  function spawnSediment(px,py){
+    for(var k=0;k<3;k++){
+      particles.push({x:px+(Math.random()-0.5)*geom.cw*6, y:py-Math.random()*8, vx:0.6+Math.random()*1.2,
+        vy:0.4+Math.random()*0.8, life:0, max:80+Math.random()*40, size:2+Math.random()*3,
+        type:'sed', col:'#d3a24a'});
+    }
+  }
+  function updateParticles(){
+    for(var p=particles.length-1;p>=0;p--){
+      var q=particles[p]; q.life++; q.x+=q.vx; q.y+=q.vy;
+      if(q.type==='magma'){ q.vy+=0.09; if(q.y>bedYat(Math.floor(q.x/geom.cw))) { q.y=bedYat(Math.floor(q.x/geom.cw)); q.vy*=-0.3; } }
+      else if(q.type==='ash'){ q.vy-=0.005; q.vx*=0.99; }
+      else if(q.type==='sed'){ q.vy+=0.05; var bi=Math.max(0,Math.min(N-1,Math.floor(q.x/geom.cw))); var by=bedYat(bi); if(q.y>by){q.y=by;q.vy=0;q.vx*=0.6;} }
+      if(q.life>q.max || q.x<-10 || q.x>W()+10) particles.splice(p,1);
+    }
+    if(particles.length>500) particles.splice(0, particles.length-500);
+  }
+
+  // ---------- 物理迭代 ----------
+  function step(){
+    // 海床位移動畫（地震／板塊）
+    if(bedTarget>0 && bedCur<bedTarget){
+      bedCur=Math.min(bedTarget, bedCur+bedRate*dt*substeps);
+      for(var i=0;i<N;i++){
+        // 斷層左側抬升，斷層處平滑過渡
+        var prof = i < iF ? 1 : 0;
+        if(i>=iF && i<iF+6) prof = 1-(i-iF)/6;
+        bedDelta[i]=bedCur*prof;
+      }
+    }
+    // 山泥傾瀉動畫：沉積塊沿斜坡下滑並排開水體
+    if(slidePhase>=0){
+      slidePhase+=0.02;
+      var s=slidePhase;
+      if(s<=1){
+        var pos=slideLo+(slideHi-slideLo)*s;
+        var pi=Math.floor(pos);
+        injectGauss(pi,0.08,8);           // 沿滑動路徑持續擾動
+        spawnSediment(pos*geom.cw, bedYat(pi));
+      } else { slidePhase=-1; }
+    }
+
+    // 移動海底源項：海床每幀上升量直接把等量水體推上水面（∂η/∂t += ∂B/∂t）
+    for(var i=0;i<N;i++){ var dB=bedDelta[i]-prevBed[i]; if(dB!==0) eta[i]+=dB; }
+
+    var flux=new Array(N+1);
+    for(var j=0;j<=N;j++){
+      var iL=j-1,iR=j;
+      var dL=(iL>=0&&iL<N)?Deff(iL):0, dR=(iR>=0&&iR<N)?Deff(iR):0;
+      var eL=(iL>=0&&iL<N)?eta[iL]:0, eR=(iR>=0&&iR<N)?eta[iR]:0;
+      var Hf=Math.max(0, 0.5*(dL+dR)+0.5*(eL+eR));
+      flux[j]=Hf*u[j];
+    }
+    for(var i=0;i<N;i++){
+      eta[i]+=dt/dx*(flux[i]-flux[i+1]);
+      if(eta[i]>0.5)eta[i]=0.5; if(eta[i]<-0.4)eta[i]=-0.4;
+    }
+    for(var j=1;j<N;j++){
+      var iL2=j-1,iR2=j;
+      var wet=(Deff(iL2)+eta[iL2]>0.001)||(Deff(iR2)+eta[iR2]>0.001);
+      if(!wet){u[j]=0;continue;}
+      u[j]+=dt*(-g)*(eta[iR2]-eta[iL2])/dx; u[j]*=0.999;
+      if(reefOn&&j>=reefLo&&j<=reefHi) u[j]*=0.86;
+      // 淺水→岸邊漸增摩擦：模擬水衝上海灘散開，避免封閉牆造成不真實堆高
+      if(j>=Math.floor(N*0.60)){ var kk=(j-Math.floor(N*0.60))/(N-Math.floor(N*0.60)); u[j]*=(1-0.05*kk); }
+    }
+    u[0]=0; u[N]=0;
+    for(var i=0;i<N;i++) prevBed[i]=bedDelta[i];
+  }
+
+  function measure(){
+    var md=0,ms=0,deepEnd=Math.floor(N*0.45),shoreLo=Math.floor(N*0.60);
+    for(var i=0;i<N;i++){
+      if(i<deepEnd && Math.abs(eta[i])>md) md=Math.abs(eta[i]);
+      if(i>=shoreLo&&i<=shoreStart && Math.abs(eta[i])>ms) ms=Math.abs(eta[i]);
+    }
+    if(md>peakDeep)peakDeep=md; if(ms>peakShore)peakShore=ms;
+    var fl=0;
+    for(var b=0;b<buildings.length;b++){
+      var idx=buildings[b].i; buildings[b].flooded=Math.max(0,eta[idx])>0.12; if(buildings[b].flooded)fl++;
+    }
+    return {deep:md,shore:ms,flooded:fl};
+  }
+
+  // ---------- 繪製 ----------
+  function draw(){
+    var w=W(),h=H();
+    ctx.clearRect(0,0,w,h);
+    var seaLevel=geom.seaLevel, depthScale=geom.depthScale, etaScale=geom.etaScale, cw=geom.cw, topPad=geom.topPad;
+
+    var sky=ctx.createLinearGradient(0,0,0,seaLevel);
+    sky.addColorStop(0,'#0a2233'); sky.addColorStop(1,'#123a52');
+    ctx.fillStyle=sky; ctx.fillRect(0,0,w,seaLevel);
+
+    // 海底地形（含垂直位移）
+    ctx.beginPath(); ctx.moveTo(0,h);
+    for(var i=0;i<N;i++) ctx.lineTo(i*cw, bedYat(i));
+    ctx.lineTo(w,h); ctx.closePath();
+    var rock=ctx.createLinearGradient(0,seaLevel,0,h);
+    rock.addColorStop(0,'#5a4326'); rock.addColorStop(1,'#2a1f12');
+    ctx.fillStyle=rock; ctx.fill();
+
+    // 陸地表層
+    ctx.beginPath();
+    for(var i=0;i<N;i++){ var x=i*cw; var y=(i>=shoreStart)?(seaLevel-6):bedYat(i); if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y); }
+    ctx.strokeStyle='#c9a26b'; ctx.lineWidth=3; ctx.stroke();
+
+    // 成因專屬地質元素
+    if(cause==='quake' || cause==='plate'){
+      var fx=iF*cw;
+      if(cause==='plate'){
+        // 兩板塊 + 隱沒帶
+        ctx.fillStyle='rgba(57,208,176,.16)';
+        ctx.fillRect(0, seaLevel, fx, h-seaLevel);
+        ctx.strokeStyle='#39d0b0'; ctx.lineWidth=2; ctx.setLineDash([6,5]);
+        ctx.beginPath(); ctx.moveTo(fx, bedYat(iF)); ctx.lineTo(fx-40, h); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle='#39d0b0'; ctx.font='bold 12px sans-serif';
+        ctx.fillText('← 擠壓', Math.max(6,fx-120), seaLevel+28);
+        ctx.fillText('隱沒帶 ↘', fx-70, h-14);
+      }
+      // 斷層線 + 垂直位移箭嘴
+      ctx.strokeStyle='#ff6b6b'; ctx.lineWidth=2; ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(fx, bedYat(iF)-8); ctx.lineTo(fx, h); ctx.stroke(); ctx.setLineDash([]);
+      if(bedCur>0.02){
+        ctx.strokeStyle='#ffd23f'; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.moveTo(fx-60, bedYat(Math.max(0,iF-40))); ctx.lineTo(fx-60, bedYat(Math.max(0,iF-40))-22); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(fx-66, bedYat(Math.max(0,iF-40))-14); ctx.lineTo(fx-60, bedYat(Math.max(0,iF-40))-24); ctx.lineTo(fx-54, bedYat(Math.max(0,iF-40))-14); ctx.stroke();
+        ctx.fillStyle='#ffd23f'; ctx.font='bold 11px sans-serif'; ctx.fillText('岩層抬升', fx-92, bedYat(Math.max(0,iF-40))-28);
+      }
+      ctx.fillStyle='#ff6b6b'; ctx.font='bold 11px sans-serif'; ctx.fillText('斷層', fx+4, h-14);
+    }
+    if(cause==='volcano'){
+      var vx=volcCell*cw, vy=bedYat(volcCell);
+      ctx.fillStyle='#3a1a12';
+      ctx.beginPath(); ctx.moveTo(vx-30,vy+2); ctx.lineTo(vx-8,vy-26); ctx.lineTo(vx+8,vy-26); ctx.lineTo(vx+30,vy+2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#ff6b35'; ctx.fillRect(vx-8,vy-28,16,4); // 火口
+      ctx.fillStyle='#ffd23f'; ctx.font='bold 11px sans-serif'; ctx.fillText('海底火山', vx-26, vy-34);
+    }
+    if(cause==='landslide'){
+      ctx.strokeStyle='#d3a24a'; ctx.lineWidth=2; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(slideLo*cw, bedYat(slideLo)-4); ctx.lineTo(slideHi*cw, bedYat(slideHi)-4); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle='#d3a24a'; ctx.font='bold 11px sans-serif'; ctx.fillText('沉積物滑落 ↘', slideLo*cw, bedYat(slideLo)-12);
+    }
+
+    // 防波帶
+    if(reefOn){
+      ctx.fillStyle='rgba(57,208,176,.55)';
+      for(var i=reefLo;i<=reefHi;i+=2){ ctx.fillRect(i*cw, bedYat(i)-10, cw*1.6, 10); }
+    }
+
+    // 水體（依成因上色）
+    var cc=causeColors[cause];
+    ctx.beginPath(); ctx.moveTo(0,h);
+    for(var i=0;i<N;i++){ var surfY=seaLevel-eta[i]*etaScale; var by=bedYat(i); ctx.lineTo(i*cw, Math.min(surfY,by)); }
+    for(var i=N-1;i>=0;i--){ ctx.lineTo(i*cw, bedYat(i)); }
+    ctx.closePath();
+    var wg=ctx.createLinearGradient(0,seaLevel-40,0,h); wg.addColorStop(0,cc.w1); wg.addColorStop(1,cc.w2);
+    ctx.fillStyle=wg; ctx.fill();
+
+    ctx.beginPath();
+    for(var i=0;i<N;i++){ var surfY=seaLevel-eta[i]*etaScale; var by=bedYat(i); var y=Math.min(surfY,by); if(i===0)ctx.moveTo(i*cw,y);else ctx.lineTo(i*cw,y); }
+    ctx.strokeStyle=cc.surf; ctx.lineWidth=1.6; ctx.stroke();
+
+    // 粒子
+    for(var p=0;p<particles.length;p++){
+      var q=particles[p]; var a=Math.max(0,1-q.life/q.max);
+      ctx.globalAlpha=a; ctx.fillStyle=q.col;
+      ctx.beginPath(); ctx.arc(q.x,q.y,q.size,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    // 建築物
+    for(var b=0;b<buildings.length;b++){
+      var bd=buildings[b]; var bx=bd.i*cw; var groundY=seaLevel-6; var bw=cw*3.2;
+      ctx.fillStyle=bd.flooded?'#8a5a4a':'#d8d2c4'; ctx.fillRect(bx,groundY-bd.h,bw,bd.h);
+      ctx.fillStyle=bd.flooded?'#5a3a30':'#7fb0d0';
+      for(var wy=groundY-bd.h+5; wy<groundY-4; wy+=9){ ctx.fillRect(bx+3,wy,bw-6,3); }
+    }
+
+    // 標籤
+    ctx.fillStyle='rgba(234,243,251,.85)'; ctx.font='13px sans-serif';
+    ctx.fillText('深海區（波長長·波幅低）',12,topPad+12);
+    ctx.fillText('大陸棚斜坡',w*0.42,topPad+12);
+    ctx.fillText('海岸 · 建築',w*0.78,topPad+12);
+  }
+
+  // ---------- 儀表板 ----------
+  var mDeep=document.getElementById('mDeep'),mShore=document.getElementById('mShore'),
+      mFlood=document.getElementById('mFlood'),mRisk=document.getElementById('mRisk');
+  function updateHud(){
+    var r=measure();
+    mDeep.textContent='約 '+(r.deep*0.9).toFixed(2)+' m';
+    mShore.textContent='約 '+(r.shore*4.5).toFixed(1)+' m';
+    mFlood.textContent=r.flooded+' / '+buildings.length;
+    var ratio=buildings.length?r.flooded/buildings.length:0;
+    if(ratio>=0.6){mRisk.textContent='極高';mRisk.className='v bad';}
+    else if(ratio>=0.3){mRisk.textContent='高';mRisk.className='v bad';}
+    else if(ratio>0){mRisk.textContent='中';mRisk.className='v warn';}
+    else{mRisk.textContent='低';mRisk.className='v good';}
+  }
+
+  function loop(){
+    if(running){ for(var s=0;s<substeps;s++) step(); }
+    updateParticles();
+    draw(); updateHud();
+    requestAnimationFrame(loop);
+  }
+
+  // ---------- 成因選擇 ----------
+  var causeDesc=document.getElementById('causeDesc');
+  var btnQuake=document.getElementById('btnQuake');
+  var btnLabel={quake:'⛰️ 觸發海底地震（斷層抬升）',plate:'🧱 觸發板塊錯動',volcano:'🌋 觸發海底火山爆發',landslide:'🏔️ 觸發海底山泥傾瀉'};
+  function setCause(c){
+    cause=c;
+    var els=document.querySelectorAll('.cause');
+    for(var k=0;k<els.length;k++) els[k].classList.toggle('sel', els[k].getAttribute('data-c')===c);
+    causeDesc.textContent=causeText[c];
+    btnQuake.textContent=btnLabel[c];
+    reset();
+  }
+  document.getElementById('causes').addEventListener('click', function(e){
+    var t=e.target.closest('.cause'); if(t) setCause(t.getAttribute('data-c'));
+  });
+  setCause('quake');
+
+  btnQuake.addEventListener('click', trigger);
+  document.getElementById('btnReset').addEventListener('click', reset);
+  var btnReef=document.getElementById('btnReef');
+  btnReef.addEventListener('click', function(){
+    reefOn=!reefOn; btnReef.classList.toggle('on',reefOn);
+    btnReef.textContent=reefOn?'🌿 防波措施：已開啟':'🌿 加裝防波措施（海綿／紅樹林）';
+  });
+
+  // ---------- 測驗 ----------
+  var questions=[
+    {q:'下列哪項「不是」引發海嘯的常見成因？',o:['海底地震','海底火山爆發','潮汐漲落','海底山泥傾瀉'],a:2,e:'潮汐由月球／太陽引力引起，屬規律漲落，不會造成海嘯；地震、火山、山泥傾瀉才是海嘯成因。'},
+    {q:'逆斷層（Thrust Fault）引發海嘯的關鍵機制是？',o:['海水溫度上升','海床沿斷層突然垂直抬升，推起大量海水','風力增強','鹽度改變'],a:1,e:'岩層沿斷層垂直位移（抬升）把上方水體推起，是地震海嘯的核心機制。'},
+    {q:'海嘯在開揚深海區的特徵是？',o:['波高極大、波長極短','波長極長、波幅很低（常不足 1 米）','與普通風浪相同','完全沒有能量'],a:1,e:'深海區能量分散於極長波長，波幅低，船隻往往察覺不到。'},
+    {q:'波浪接近淺水海岸時波高急增，主要因為？',o:['海水變冷','底部摩擦令波速減慢、能量集中（淺水效應）','風力加大','鹽度上升'],a:1,e:'進入大陸棚淺水區，波速因水深變淺而下降，能量集中使波高急劇上升並衝上岸。'},
+    {q:'下列哪項屬於海嘯的「緩解措施」？',o:['增加沿海工廠','興建防波堤與紅樹林／沿岸林帶，並設預警疏散系統','鼓勵海岸填海','減少天气预报'],a:1,e:'防波堤與沿岸林帶可削弱波浪能量；預警系統與疏散演習減少人命傷亡，扣緊「管理風險」。'}
+  ];
+  var score=0,answered=0;
+  var quizBox=document.getElementById('quizBox'),quizScore=document.getElementById('quizScore');
+  questions.forEach(function(item,qi){
+    var div=document.createElement('div'); div.className='q';
+    var qt=document.createElement('div'); qt.className='qt'; qt.textContent=(qi+1)+'. '+item.q; div.appendChild(qt);
+    var exp=document.createElement('div'); exp.className='explain'; exp.textContent='📌 '+item.e;
+    item.o.forEach(function(text,oi){
+      var btn=document.createElement('button'); btn.className='opt'; btn.type='button'; btn.textContent=text;
+      btn.addEventListener('click',function(){
+        if(div.dataset.done)return; div.dataset.done='1'; answered++;
+        if(oi===item.a){btn.classList.add('correct');score++;}
+        else{btn.classList.add('wrong');div.querySelectorAll('.opt')[item.a].classList.add('correct');}
+        exp.classList.add('show');
+        quizScore.textContent='得分：'+score+' / '+questions.length+(answered===questions.length?'  ✅ 完成！':'');
+      });
+      div.appendChild(btn);
+    });
+    div.appendChild(exp); quizBox.appendChild(div);
+  });
+
+  window.addEventListener('resize', computeGeom);
+  reset(); loop();
+})();
+</script>
+</body>
+</html>

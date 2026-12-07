@@ -1,5 +1,28 @@
 [
   {
+    "id": "app-4",
+    "issue_number": 4,
+    "title": "海嘯成因與風險",
+    "level": "中學",
+    "subject": "地理",
+    "author": "香港學校 Rock 老師",
+    "description": "可切換海底地震、板塊移動、海底火山、山泥傾瀉四種成因，親眼看到不同地質機制如何以不同顏色波浪引發海嘯，並對比防波措施的減災效果。",
+    "path": "games/app-4/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-4",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-4/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues/4",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/app-4/index.html",
+    "prompts": [
+      {
+        "user": "rockfulam",
+        "avatar": "https://avatars.githubusercontent.com/u/44453644?v=4",
+        "body": "請製作一個「適用學段：中學、科目：地理」的互動教學／自學小遊戲，主題：海嘯成因與海岸風險管理，對應香港 DSE 地理必修單元「機會與風險」。輸出單一 HTML 檔案（純 HTML/CSS/JS，手機可用，可在 sandbox iframe 內運作，不依賴 localStorage／跨來源資源）。\n\n核心要求——可選擇不同海嘯成因，每種成因顯示對應地質元素並產生不同顏色的波浪效果：\n1) 成因選擇器（四個按鈕）：海底地震（逆斷層抬升）、板塊移動（聚斂邊界隱沒）、海底火山爆發、海底山泥傾瀉。\n2) 互動水槽模擬：Canvas 繪製「深海→大陸棚斜坡→海岸陸地＋建築物」剖面，用淺水方程（staggered grid，波速 c=√(g·h)）真實模擬淺水效應（深海波幅低、近岸因減速與能量集中而波高急增並淹沒建築）；移動海底以 ∂η/∂t += ∂B/∂t 源項產生波浪，淺水→岸邊加漸增摩擦模擬水衝上海灘散開。\n3) 各成因的地質視覺元素與動畫：斷層線＋岩層垂直位移箭嘴（地震）、兩板塊擠壓＋隱沒帶（板塊）、火山錐＋岩漿與火山灰粒子（火山）、斜坡沉積物滑落粒子（山泥傾瀉）。\n4) 不同顏色效果：依成因改變水體漸層與水面線顏色（地震藍、板塊青綠、火山紅橙、山泥傾瀉泥褐）。\n5) 「加裝防波措施」開關做減災對比；即時儀表：深海波高、近岸波高、受淹沒建築物數、海岸風險等級；重置鍵。\n6) 原理講解＋ DSE 風格自我檢視測驗（含辨認成因題目，即時回饋＋解釋＋得分）。\n\n視覺：深色海洋主題、扁平化、繁體粵語用詞、行動裝置友善；波高與速度為示意放大（需標註）、屬教學簡化示意。\n\n教師可用四種成因逐一演示海嘯成因差異與淺水效應，並用「有／無防波措施」對照實驗帶出 DSE「管理風險」的緩解措施；學生自學時操作模擬並完成 DSE 風格測驗自我檢視。",
+        "updated_at": "2026-12-07T06:47:23Z"
+      }
+    ],
+    "updated_at": "2026-12-07T06:47:30.929Z"
+  },
+  {
     "id": "app-3",
     "issue_number": 3,
     "title": "🧊 立體圖形探索器",
