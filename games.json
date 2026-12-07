@@ -1,5 +1,28 @@
 [
   {
+    "id": "app-3",
+    "issue_number": 3,
+    "title": "🧊 立體圖形探索器",
+    "level": "小學",
+    "subject": "數學科",
+    "author": "香港學校 Rock",
+    "description": "小學（建議小三至小六「空間與形狀」單元）可拖動旋轉、即時顯示底面／側面／面數與生活例子的 3D 立體圖形自學工具。",
+    "path": "games/app-3/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-3",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-3/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues/3",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/app-3/index.html",
+    "prompts": [
+      {
+        "user": "rockfulam",
+        "avatar": "https://avatars.githubusercontent.com/u/44453644?v=4",
+        "body": "製作一個適合小學數學的互動教學工具，主題「認識立體圖形」，輸出為單一 HTML 檔案（純 HTML/CSS/JS，不可引用任何外部 CDN、連結或圖片，可整份複製貼上，手機可用）。\n\n功能要求：\n1. 用 HTML5 Canvas 自行繪製 3D 立體圖形（不用 Three.js 等外部庫），支援用手指或滑鼠拖動旋轉，並可自動緩慢旋轉。\n2. 可切換四種圖形：圓錐體、圓柱體、角錐體、角柱體。\n3. 角錐體與角柱體提供「底面邊數」＋／− 按鈕（3 至 12），可即時自動變化圖形與數據。\n4. 以不同顏色區分「底面／頂面」與「側面」，並附圖例。\n5. 畫面下方即時顯示該圖形的性質：底的形狀、側面的形狀、側面數目、面的總數、頂點數目、邊的數目。\n   - 圓錐：底為圓形、1 個曲面側面、共 2 個面\n   - 圓柱：頂底皆圓形、1 個曲面側面、共 3 個面\n   - n 角錐：底為 n 邊形、n 個三角形側面、共 n+1 個面\n   - n 角柱：底為 n 邊形、n 個長方形側面、共 n+2 個面\n6. 每個圖形同時顯示「生活中的真實例子」（如有：雪糕筒、水樽、金字塔、牙膏盒等）。\n\n介面清晰、字體大、配色活潑適合小學生，所有文字用繁體中文。\n\n讓學生親手旋轉圓錐、圓柱、角錐、角柱，直觀觀察面、邊、頂點，並用＋／−改變角數即時驗證「面數＝底邊數＋／−常數」的規律，建立空間感與歸納能力。",
+        "updated_at": "2026-12-07T03:00:16Z"
+      }
+    ],
+    "updated_at": "2026-12-07T03:00:25.333Z"
+  },
+  {
     "id": "app-1",
     "issue_number": 1,
     "title": "數學打地鼠 · 連擊挑戰",
