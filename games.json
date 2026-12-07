@@ -6,7 +6,7 @@
     "level": "中學",
     "subject": "數學科",
     "author": "培僑中學 Rock 老師（平台示範作品）",
-    "description": "60 秒限時數學打地鼠：地鼠跳出數字答案，點選正確的那隻累積 Combo；答錯會換下一題並扣分。每題必答才出下一題，時間到可參加「新人挑戰」加倍衝榜，並有本地排行榜。",
+    "description": "60 秒限時數學打地鼠：點選正確答案累積 Combo，答錯換題並扣分；時間到可參加「新人挑戰」，需另輸入新姓名，以新姓名計入排行榜。",
     "path": "games/app-1/index.html",
     "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-1",
     "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-1/index.html",
@@ -20,7 +20,7 @@
         "updated_at": "2026-12-07T01:15:50Z"
       }
     ],
-    "updated_at": "2026-12-07T01:20:13.999Z"
+    "updated_at": "2026-12-07T01:21:31.897Z"
   },
   {
     "id": "demo-circuit",

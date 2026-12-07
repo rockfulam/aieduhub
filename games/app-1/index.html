@@ -116,6 +116,16 @@
     <button class="btn ghost" id="btnBoard2">🏆 排行榜</button>
   </div>
 
+  <!-- NEWBIE CHALLENGE NAME -->
+  <div class="screen card hidden" id="scrChallenge">
+    <div class="result" style="margin-bottom:8px"><div style="font-size:1.4rem">🔥 新人挑戰</div></div>
+    <label>請輸入<b>新的姓名</b>（會以此姓名計入排行榜，與上一輪不同）</label>
+    <input type="text" id="chNameInput" maxlength="12" placeholder="例如：新人 阿明 / 5B 小華">
+    <div class="banner">20 秒加倍挑戰：答對 +20、答錯 −20 並換題。完成後以這個新姓名上榜。</div>
+    <button class="btn" id="btnChStart">🚀 開始新人挑戰</button>
+    <button class="btn ghost" id="btnChBack">↩️ 返回成績</button>
+  </div>
+
   <!-- LEADERBOARD -->
   <div class="screen card hidden" id="scrBoard">
     <h2 style="margin:0 0 10px;text-align:center">🏆 排行榜（本裝置 Top 10）</h2>
@@ -152,7 +162,7 @@
   // difficulty chips
   $("diffChips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;diff=c.dataset.d;[...$("diffChips").children].forEach(x=>x.classList.toggle("on",x===c));});
 
-  function show(id){["scrStart","scrGame","scrResult","scrBoard"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+  function show(id){["scrStart","scrGame","scrResult","scrChallenge","scrBoard"].forEach(s=>$(s).classList.toggle("hidden",s!==id));}
 
   $("btnStart").onclick=()=>{
     const n=$("nameInput").value.trim();
@@ -160,7 +170,13 @@
     name=n; startGame(false);
   };
   $("btnAgain").onclick=()=>{show("scrStart");};
-  $("btnChallenge").onclick=()=>{startGame(true);};
+  $("btnChallenge").onclick=()=>{ $("chNameInput").value=""; $("chNameInput").style.borderColor="#166534"; show("scrChallenge"); };
+  $("btnChBack").onclick=()=>{ show("scrResult"); };
+  $("btnChStart").onclick=()=>{
+    const n=$("chNameInput").value.trim();
+    if(!n){ $("chNameInput").focus(); $("chNameInput").style.borderColor="#ef4444"; $("chNameInput").placeholder="⚠️ 新人挑戰請輸入新姓名！"; return; }
+    name=n; startGame(true);
+  };
   $("btnBoard").onclick=$("btnBoard2").onclick=()=>{renderBoard(null);show("scrBoard");};
   $("btnBack").onclick=()=>{show(name?"scrResult":"scrStart");};
 
