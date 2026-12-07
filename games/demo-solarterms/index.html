@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四節氣與中華文化互動卡</title>
+<style>
+  :root{--bg:#fff7ed;--ink:#1f2937;--spring:#16a34a;--summer:#dc2626;--autumn:#d97706;--winter:#2563eb}
+  *{box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:20px}
+  h1{font-size:1.5rem;margin:0 0 4px}
+  .sub{opacity:.65;font-size:.9rem;margin-bottom:16px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{cursor:pointer;padding:8px 16px;border-radius:999px;border:2px solid #e5e7eb;background:#fff;font-weight:700}
+  .tab.spring.on{background:var(--spring);color:#fff;border-color:var(--spring)}
+  .tab.summer.on{background:var(--summer);color:#fff;border-color:var(--summer)}
+  .tab.autumn.on{background:var(--autumn);color:#fff;border-color:var(--autumn)}
+  .tab.winter.on{background:var(--winter);color:#fff;border-color:var(--winter)}
+  .tab.all.on{background:#111827;color:#fff;border-color:#111827}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .card{background:#fff;border-radius:14px;padding:16px;cursor:pointer;border-left:6px solid #ccc;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:.2s}
+  .card:hover{transform:translateY(-3px)}
+  .card.spring{border-color:var(--spring)} .card.summer{border-color:var(--summer)}
+  .card.autumn{border-color:var(--autumn)} .card.winter{border-color:var(--winter)}
+  .term{font-size:1.25rem;font-weight:800} .emoji{font-size:1.6rem}
+  .detail{margin-top:16px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.08);min-height:90px}
+  .detail h3{margin:0 0 6px} .detail p{margin:4px 0;line-height:1.6}
+  .season-tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;color:#fff;margin-left:6px}
+</style>
+</head>
+<body>
+  <h1>🌾 二十四節氣與中華文化互動卡</h1>
+  <div class="sub">小學人文科 · 撳節氣卡，認識天氣、農事與習俗</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <div class="detail" id="detail"><h3>👆 請點選一張節氣卡</h3><p>二十四節氣反映中國古代勞動人民對天文、氣象、農事的智慧。</p></div>
+
+<script>
+  const data=[
+    {t:"立春",s:"spring",e:"🌱",d:"春季開始，萬物復甦，農民準備春耕。",c:"咬春：吃春餅、蘿蔔。"},
+    {t:"雨水",s:"spring",e:"🌧️",d:"降雨開始增多，天氣轉暖。",c:"回娘家、占稻色。"},
+    {t:"驚蟄",s:"spring",e:"⚡",d:"春雷喚醒蟄伏的害蟲與動物。",c:"打小人、吃梨。"},
+    {t:"春分",s:"spring",e:"🌸",d:"晝夜等長，燕子從南方飛回。",c:"豎蛋、放風箏。"},
+    {t:"清明",s:"spring",e:"🍃",d:"天氣清淨明潔，正是踏青掃墓時。",c:"掃墓祭祖、踏青。"},
+    {t:"穀雨",s:"spring",e:"🌾",d:"雨生百穀，適合播種移苗。",c:"喝穀雨茶、賞牡丹。"},
+    {t:"立夏",s:"summer",e:"☀️",d:"夏季開始，萬物繁茂。",c:"稱人、吃蛋、斗蛋。"},
+    {t:"小滿",s:"summer",e:"🌽",d:"麥類漸飽滿但未成熟。",c:"祭車神、食苦菜。"},
+    {t:"芒種",s:"summer",e:"🌿",d:"有芒作物收割與播种，農忙時節。",c:"送花神、安苗。"},
+    {t:"夏至",s:"summer",e:"🔆",d:"白晝最長，陽氣最盛。",c:"吃麵、祭神。"},
+    {t:"小暑",s:"summer",e:"🌡️",d:"天氣開始炎熱。",c:"吃餃子、曬伏。"},
+    {t:"大暑",s:"summer",e:"🥵",d:"一年中最熱的時期。",c:"喝涼茶、伏茶。"},
+    {t:"立秋",s:"autumn",e:"🍂",d:"秋季開始，暑去涼來。",c:"貼秋膘、曬秋。"},
+    {t:"處暑",s:"autumn",e:"🌬️",d:"炎熱離開，天氣轉涼。",c:"放河燈、開漁節。"},
+    {t:"白露",s:"autumn",e:"💧",d:"清晨草木結露，天氣漸涼。",c:"收清露、飲白酒。"},
+    {t:"秋分",s:"autumn",e:"🍁",d:"晝夜再等長，秋收秋種秋管。",c:"豎蛋、祭月（中秋源起）。"},
+    {t:"寒露",s:"autumn",e:"❄️",d:"露水更冷，將凝為霜。",c:"登高、賞菊。"},
+    {t:"霜降",s:"autumn",e:"🌫️",d:"天氣漸冷，開始降霜。",c:"賞楓、吃柿子。"},
+    {t:"立冬",s:"winter",e:"🌨️",d:"冬季開始，萬物收藏。",c:"補冬、吃餃子。"},
+    {t:"小雪",s:"winter",e:"☃️",d:"開始降雪，雪量不大。",c:"醃臘肉、吃糍粑。"},
+    {t:"大雪",s:"winter",e:"⛄",d:"雪量增大，農閒储藏。",c:"賞雪、醃肉。"},
+    {t:"冬至",s:"winter",e:"🌙",d:"白晝最短，進入數九寒天。",c:"吃湯圓、餃子，祭祖。"},
+    {t:"小寒",s:"winter",e:"🧊",d:"天氣寒冷但未到極點。",c:"吃臘八粥、探梅。"},
+    {t:"大寒",s:"winter",e:"🥶",d:"一年中最寒冷的時期。",c:"除舊佈新、準備過年。"}
+  ];
+  const names={all:"全部",spring:"春🌸",summer:"夏☀️",autumn:"秋🍂",winter:"冬❄️"};
+  let filter="all";
+  const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),detail=document.getElementById('detail');
+  Object.keys(names).forEach(k=>{const b=document.createElement('div');b.className='tab '+k;b.textContent=names[k];b.onclick=()=>{filter=k;render();};tabs.appendChild(b);});
+  function render(){
+    [...tabs.children].forEach((b,i)=>b.classList.toggle('on',Object.keys(names)[i]===filter));
+    grid.innerHTML="";
+    data.filter(d=>filter==="all"||d.s===filter).forEach(d=>{
+      const c=document.createElement('div');c.className='card '+d.s;
+      c.innerHTML=`<span class="emoji">${d.e}</span><div class="term">${d.t}</div>`;
+      c.onclick=()=>{detail.innerHTML=`<h3>${d.e} ${d.t}<span class="season-tag" style="background:var(--${d.s})">${{spring:'春',summer:'夏',autumn:'秋',winter:'冬'}[d.s]}季</span></h3><p>🌤️ ${d.d}</p><p>🏮 習俗：${d.c}</p>`;};
+      grid.appendChild(c);
+    });
+  }
+  render();
+</script>
+</body>
+</html>

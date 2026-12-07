@@ -1,0 +1,71 @@
+name: "🚀 提交 AI 教育工具 / 教學小遊戲"
+description: "分享你的 AI 教學網頁或自學工具，系統將自動發佈為 GitHub Pages 預覽網頁！"
+title: "[AI教學作品]: "
+labels: ["edu-app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 歡迎加入香港學界 AI 教育共學平台！
+        請在下方填寫您的作品資訊與 HTML 代碼。**提交 Issue 後，請直接在 Issue 下方的「Comment（留言區）」貼上您使用的 AI Prompt（提示詞）與課堂教學用途**，系統會自動將您的留言同步到展示網站上！
+  - type: input
+    id: author
+    attributes:
+      label: "作者 / 學校名稱"
+      placeholder: "例如：培僑中學 Rock 老師 / 4A 陳同學"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "適用學段"
+      options:
+        - 小學
+        - 中學
+        - 跨學段通用
+    validations:
+      required: true
+  - type: dropdown
+    id: subject
+    attributes:
+      label: "所屬科目（參考香港教育局熱門科目）"
+      description: "請選擇最貼近的科目分類"
+      options:
+        - 中國語文
+        - 英國語文
+        - 數學科
+        - 小學科學科 (小學)
+        - 小學人文科 (小學)
+        - STEAM 與編程 (小學)
+        - 普通話 (小學)
+        - 視覺藝術及音樂 (小學)
+        - 公民與社會發展 (中學)
+        - 物理 (中學)
+        - 化學 (中學)
+        - 生物 (中學)
+        - 資訊及通訊科技 ICT (中學)
+        - 中國歷史 (中學)
+        - 歷史 (中學)
+        - 地理 (中學)
+        - 經濟 (中學)
+        - 企會財 BAFS (中學)
+        - 班級經營與行政 (通用)
+        - SEN 學習支援 (通用)
+        - 跨學科遊戲 (通用)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "作品一句話簡介"
+      placeholder: "請簡述這個工具如何幫助學生自學或輔助老師教學..."
+    validations:
+      required: true
+  - type: textarea
+    id: html_code
+    attributes:
+      label: "單頁 HTML 完整程式碼"
+      description: "請直接貼上由 AI 生成的單一 HTML 檔案內容"
+      placeholder: "<!DOCTYPE html><html>...</html>"
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+# QwenWork internal
+.qoder-input-files/
+
+# Build spec (kept locally, not part of the published site)
+agent.md
+
+# OS / editor
+.DS_Store

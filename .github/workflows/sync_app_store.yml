@@ -1,0 +1,126 @@
+name: Sync EduAI App Store & Deploy Preview
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync_and_publish:
+    if: contains(github.event.issue.labels.*.name, 'edu-app')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Parse Issue & Comments to Generate Preview Page
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            const issue = context.payload.issue;
+            const issueNumber = issue.number;
+            const issueTitle = issue.title.replace('[AI教學作品]:', '').trim();
+            const issueBody = issue.body || '';
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+
+            const extractField = (label) => {
+              const regex = new RegExp(`### ${label}\\s+([\\s\\S]*?)(?=###|$)`);
+              const match = issueBody.match(regex);
+              return match ? match.trim() : '';
+            };
+
+            const author = extractField('作者 \\/ 學校名稱') || issue.user.login;
+            const level = extractField('適用學段') || '中學';
+            const rawSubject = extractField('所屬科目（參考香港教育局熱門科目）') || '數學科';
+            // 清理科目名稱括號說明，例如 "小學科學科 (小學)" -> "小學科學科"
+            const subject = rawSubject.replace(/\s*\(.*?\)\s*/g, '').trim();
+            const description = extractField('作品一句話簡介') || '學界共享 AI 教學工具';
+            let rawCode = extractField('單頁 HTML 完整程式碼');
+
+            rawCode = rawCode.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/, '').trim();
+            if (!rawCode.toLowerCase().includes('<html')) {
+              rawCode = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${rawCode}</body></html>`;
+            }
+
+            // 抓取該 Issue 下所有的 Comments（Prompt 與用途說明）
+            const commentsRes = await github.rest.issues.listComments({
+              owner,
+              repo,
+              issue_number: issueNumber
+            });
+
+            const promptNotes = commentsRes.data
+              .filter(c => !c.body.includes('🎉 **作品已自動發佈至香港學界 AI 教育共學平台**'))
+              .map(c => ({
+                user: c.user.login,
+                avatar: c.user.avatar_url,
+                body: c.body,
+                updated_at: c.updated_at
+              }));
+
+            const slug = `app-${issueNumber}`;
+            const appDir = path.join('games', slug);
+            if (!fs.existsSync(appDir)) {
+              fs.mkdirSync(appDir, { recursive: true });
+            }
+            const filePath = `games/${slug}/index.html`;
+            fs.writeFileSync(filePath, rawCode, 'utf8');
+
+            const jsonPath = 'games.json';
+            let games = [];
+            if (fs.existsSync(jsonPath)) {
+              try { games = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch (e) { games = []; }
+            }
+
+            const pageBaseUrl = `https://${owner}.github.io/${repo}`;
+            const newEntry = {
+              id: slug,
+              issue_number: issueNumber,
+              title: issueTitle || `AI 教學作品 #${issueNumber}`,
+              level,
+              subject,
+              author,
+              description,
+              path: filePath,
+              preview_url: `${pageBaseUrl}/?app=${slug}`,
+              raw_page_url: `${pageBaseUrl}/${filePath}`,
+              github_issue_url: issue.html_url,
+              github_code_url: `https://github.com/${owner}/${repo}/blob/main/${filePath}`,
+              prompts: promptNotes,
+              updated_at: new Date().toISOString()
+            };
+
+            const existingIdx = games.findIndex(g => g.id === slug);
+            if (existingIdx > -1) {
+              games[existingIdx] = newEntry;
+            } else {
+              games.unshift(newEntry);
+            }
+
+            fs.writeFileSync(jsonPath, JSON.stringify(games, null, 2), 'utf8');
+
+            if (context.eventName === 'issues' && context.payload.action === 'opened') {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issueNumber,
+                body: `🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：${level} ➔ ${subject}\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](${newEntry.preview_url})\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](${newEntry.raw_page_url})\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](${newEntry.github_code_url})\n\n---\n💡 **下一步：請在此 Issue 下方繼續留言（Comment）**，分享您生成此工具的 **AI Prompt（提示詞）** 與 **課堂教學用途**，系統會即時將您的留言同步展示在網站上！`
+              });
+            }
+
+      - name: Commit & Push to GitHub Pages
+        run: |
+          git config --global user.name "edu-ai-bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add games/ games.json
+          git commit -m "Auto-sync app & prompts from Issue #${{ github.event.issue.number }}" || exit 0
+          git push
