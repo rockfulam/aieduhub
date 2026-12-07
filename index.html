@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>香港學界 AI 教育共學平台 · HK AI EDU HUB</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
   tailwind.config = { theme: { extend: { fontFamily: { tc: ['Noto Sans TC','PingFang TC','system-ui','sans-serif'] } } } };
 </script>
@@ -16,6 +17,7 @@
   ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
   .fade-in{animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  #qrBox svg{width:172px;height:172px;max-width:100%}
 </style>
 </head>
 <body class="bg-gradient-to-b from-sky-50 via-white to-slate-100 text-slate-800 min-h-screen">
@@ -214,6 +216,14 @@
         <div class="font-bold mb-3 text-slate-800" id="mAuthor">—</div>
         <div class="text-sm text-slate-500 mb-1">簡介</div>
         <p class="text-sm mb-4 text-slate-700" id="mDesc">—</p>
+        <div class="mb-4 bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+          <div class="text-xs font-bold text-slate-500 mb-2">📱 掃碼打開來玩（手機）</div>
+          <div id="qrBox" class="flex justify-center"></div>
+          <div class="mt-2 flex items-center gap-1">
+            <input id="qrUrl" readonly class="flex-1 min-w-0 text-[11px] bg-white border border-slate-200 rounded px-2 py-1 text-slate-500">
+            <button id="qrCopy" class="text-xs bg-white hover:bg-slate-100 border border-slate-300 px-2 py-1 rounded text-slate-700">複製</button>
+          </div>
+        </div>
         <a id="mIssue" target="_blank" rel="noopener" class="block text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg mb-2">🔗 回到 GitHub Issue 留言 / 睇源碼</a>
         <a id="mCode" target="_blank" rel="noopener" class="block text-center bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-bold px-3 py-2 rounded-lg mb-5">📂 查看 HTML 源碼</a>
         <div class="flex items-center justify-between mb-2">
@@ -341,6 +351,23 @@
   }
   function render(){renderLevels();renderSubjects();renderCards();}
 
+  function qrFallback(text){return '<div class="text-xs text-amber-600 leading-relaxed">⚠️ 無法產生 QR（可能離線或 CDN 被封鎖）<br>請複製下方連結，或改用「🌐 獨立全螢幕網頁」開啟。</div>';}
+  function makeQR(text){
+    const box=document.getElementById('qrBox');
+    document.getElementById('qrUrl').value=text;
+    if(typeof qrcode==='undefined'){box.innerHTML=qrFallback(text);return;}
+    try{
+      const qr=qrcode(0,'M');qr.addData(text);qr.make();
+      box.innerHTML=qr.createSvgTag({cellSize:5,margin:2});
+    }catch(e){box.innerHTML=qrFallback(text);}
+  }
+  document.getElementById('qrCopy').onclick=()=>{
+    const v=document.getElementById('qrUrl').value;
+    const b=document.getElementById('qrCopy');const done=()=>{const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,1200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(done);}
+    else{const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+  };
+
   function openModal(id){
     const g=games.find(x=>x.id===id);if(!g)return;
     document.getElementById('mTitle').textContent=g.title;
@@ -350,6 +377,7 @@
     document.getElementById('mCode').href=g.github_code_url;
     document.getElementById('mAuthor').textContent=g.author;
     document.getElementById('mDesc').textContent=g.description;
+    makeQR(g.raw_page_url);
     document.getElementById('mBadges').innerHTML=badge(g.level,levelColor(g.level))+badge(g.subject,'bg-slate-100 text-slate-600');
     const pw=document.getElementById('mPrompts');pw.innerHTML='';
     (g.prompts||[]).forEach((p,i)=>{
@@ -366,6 +394,7 @@
   function closeModal(){
     document.getElementById('modal').classList.add('hidden');
     document.getElementById('mFrame').src='about:blank';
+    document.getElementById('qrBox').innerHTML='';
     document.body.style.overflow='';
     history.replaceState(null,'',location.pathname);
   }

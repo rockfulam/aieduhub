@@ -113,14 +113,27 @@ jobs:
               prompts: promptNotes,
               updated_at: new Date().toISOString()
             };
+            // 自動產生 QR（存進倉庫、由 Pages 託管；失敗則略過，不影響發佈）
+            const qrPath = path.join(appDir, 'qr.png');
+            const qrPubUrl = `${pageBaseUrl}/games/${slug}/qr.png`;
+            if (!fs.existsSync(qrPath)) {
+              try {
+                const api = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(newEntry.raw_page_url)}`;
+                const resp = await fetch(api);
+                if (resp.ok) { const buf = Buffer.from(await resp.arrayBuffer()); fs.writeFileSync(qrPath, buf); }
+                else core.info('QR API 非 200，略過：' + resp.status);
+              } catch (e) { core.info('QR 產生失敗，略過：' + (e && e.message)); }
+            }
+            if (fs.existsSync(qrPath)) newEntry.qr_url = qrPubUrl;
             const existingIdx = games.findIndex(g => g.id === slug);
             if (existingIdx > -1) games[existingIdx] = newEntry; else games.unshift(newEntry);
             fs.writeFileSync(jsonPath, JSON.stringify(games, null, 2), 'utf8');
 
             if (context.eventName === 'issues' && context.payload.action === 'opened') {
+              const qrMd = newEntry.qr_url ? `\n\n📱 **掃碼用手機打開來玩**：\n\n![${slug} QR](${newEntry.qr_url})\n` : '';
               await github.rest.issues.createComment({
                 owner, repo, issue_number: issueNumber,
-                body: `🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：${level} ➔ ${subject}\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](${newEntry.preview_url})\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](${newEntry.raw_page_url})\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](${newEntry.github_code_url})\n\n---\n💡 想補充更多 Prompt／教學用途，歡迎在下方留言；**要下架自己的作品**，在留言輸入 \`#下架\`（或標題加 \`[下架]\`）即可。`
+                body: `🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：${level} ➔ ${subject}\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](${newEntry.preview_url})\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](${newEntry.raw_page_url})\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](${newEntry.github_code_url})${qrMd}\n---\n💡 想補充更多 Prompt／教學用途，歡迎在下方留言；**要下架自己的作品**，在留言輸入 \`#下架\`（或標題加 \`[下架]\`）即可。`
               });
             }
 
