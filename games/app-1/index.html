@@ -225,11 +225,14 @@
       beep(660,0.08);
       holes.forEach(x=>x.querySelector(".mole").classList.remove("up"));
       setTimeout(newRound,180);
-    }else{ // 錯誤
+    }else{ // 錯誤：扣分 + 換下一題 + 連擊歸零
       combo=0; $("hudCombo").textContent=0;
-      m.classList.add("wrong"); popFloat(h,"✗","var(--red)"); beep(180,0.12);
-      if(challenge){score=Math.max(0,score-5);$("hudScore").textContent=score;}
-      setTimeout(()=>m.classList.remove("wrong"),250);
+      roundActive=false; clearTimeout(moleTimer);
+      const pen=challenge?20:10;
+      score=Math.max(0,score-pen); $("hudScore").textContent=score;
+      m.classList.add("wrong"); popFloat(h,"-"+pen,"var(--red)"); beep(160,0.16);
+      holes.forEach(x=>x.querySelector(".mole").classList.remove("up"));
+      setTimeout(newRound,350);
     }
   }
 
