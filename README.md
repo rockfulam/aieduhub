@@ -1,5 +1,7 @@
 # 🤖 香港學界 AI 教育共學平台 · HK AI EDU HUB
 
+**語言 / Language：** 繁體中文 · [English](./README.en.md) · [简体中文](./README.zh-CN.md)
+
 > 一個匯聚香港學界（小學及中學）**AI 教育平台、互動教學小遊戲與自學工具**的開源共學平台。
 > 號召教育同工與學生，把碎片化的創意集合在一起，互相學習、互相啟發。
 
@@ -32,41 +34,43 @@
 
 ## 📚 香港教育局（EDB）中小學熱門科目分類一覽
 
+> 點科目即可開啟該科目的作品清單（GitHub Pages 篩選頁）。
+
 ### 🏫 小學組 (Primary)
-| 科目 |
+| 科目（點一下看作品） |
 | --- |
-| 中國語文 |
-| 英國語文 |
-| 數學科 |
-| 小學科學科 |
-| 小學人文科 |
-| STEAM 與編程 |
-| 普通話 |
-| 視覺藝術及音樂 |
+| [中國語文](https://rockfulam.github.io/aieduhub/?subject=中國語文) |
+| [英國語文](https://rockfulam.github.io/aieduhub/?subject=英國語文) |
+| [數學科](https://rockfulam.github.io/aieduhub/?subject=數學科) |
+| [小學科學科](https://rockfulam.github.io/aieduhub/?subject=小學科學科) |
+| [小學人文科](https://rockfulam.github.io/aieduhub/?subject=小學人文科) |
+| [STEAM 與編程](https://rockfulam.github.io/aieduhub/?subject=STEAM%20與編程) |
+| [普通話](https://rockfulam.github.io/aieduhub/?subject=普通話) |
+| [視覺藝術及音樂](https://rockfulam.github.io/aieduhub/?subject=視覺藝術及音樂) |
 
 ### 🎓 中學組 (Secondary)
-| 科目 |
+| 科目（點一下看作品） |
 | --- |
-| 中國語文 |
-| 英國語文 |
-| 數學科 |
-| 公民與社會發展 |
-| 物理 |
-| 化學 |
-| 生物 |
-| 資訊及通訊科技 (ICT) |
-| 中國歷史 |
-| 歷史 |
-| 地理 |
-| 經濟 |
-| 企會財 (BAFS) |
+| [中國語文](https://rockfulam.github.io/aieduhub/?subject=中國語文) |
+| [英國語文](https://rockfulam.github.io/aieduhub/?subject=英國語文) |
+| [數學科](https://rockfulam.github.io/aieduhub/?subject=數學科) |
+| [公民與社會發展](https://rockfulam.github.io/aieduhub/?subject=公民與社會發展) |
+| [物理](https://rockfulam.github.io/aieduhub/?subject=物理) |
+| [化學](https://rockfulam.github.io/aieduhub/?subject=化學) |
+| [生物](https://rockfulam.github.io/aieduhub/?subject=生物) |
+| [資訊及通訊科技 ICT](https://rockfulam.github.io/aieduhub/?subject=資訊及通訊科技%20ICT) |
+| [中國歷史](https://rockfulam.github.io/aieduhub/?subject=中國歷史) |
+| [歷史](https://rockfulam.github.io/aieduhub/?subject=歷史) |
+| [地理](https://rockfulam.github.io/aieduhub/?subject=地理) |
+| [經濟](https://rockfulam.github.io/aieduhub/?subject=經濟) |
+| [企會財 BAFS](https://rockfulam.github.io/aieduhub/?subject=企會財%20BAFS) |
 
 ### 🌐 跨學段通用
-| 類別 |
+| 類別（點一下看作品） |
 | --- |
-| 班級經營與行政 |
-| SEN 學習支援 |
-| 跨學科遊戲 |
+| [班級經營與行政](https://rockfulam.github.io/aieduhub/?subject=班級經營與行政) |
+| [SEN 學習支援](https://rockfulam.github.io/aieduhub/?subject=SEN%20學習支援) |
+| [跨學科遊戲](https://rockfulam.github.io/aieduhub/?subject=跨學科遊戲) |
 
 ---
 
@@ -74,7 +78,7 @@
 
 ```
 .
-├── index.html                     # 主網站（學段切換 + EDB 科目篩選 + 沙盒預覽彈窗）
+├── index.html                     # 主網站（學段切換 + EDB 科目篩選 + 搜尋 + 沙盒預覽彈窗）
 ├── games.json                     # 作品資料庫（由 Actions 自動維護）
 ├── games/                         # 各作品獨立 HTML（demo-* 為示範，app-* 由 Issue 生成）
 │   ├── demo-circuit/index.html    # 小學科學科：電路與導電探究實驗
@@ -126,20 +130,29 @@
 
 ## 🖱️ 主站操作小提示
 
-- 作品卡片的**科目徽章（🔍）可點擊**，直接開啟該作品的沙盒預覽。
-- 卡片下方另有「🌐 獨立網頁」「🔗 Issue 原址」連結。
+- 頂部有**搜尋框**（名稱／科目／學校／關鍵字），並產生可分享連結（`?q=…`）。
+- 作品卡片的**科目徽章（🔎 篩選）可點擊** → 篩選出該科目的所有遊戲（`?subject=…`）。
+-%20點**作品標題**或「▶️%20網站沙盒預覽」→%20開啟沙盒預覽；另有「🌐%20獨立網頁」「🔗%20Issue%20原址」連結。
 
 ---
 
-## 🗑️ 作者如何下架／重新上架自己的作品（自助）
+##%20🗑️%20作者如何下架／重新上架自己的作品（自助）
 
-你**不需要**管理權限，只要對自己的 Issue 下指令，Actions 會自動幫你從網站移除：
-- **下架**：在你的 Issue 留言區輸入 `#下架`（放最前面）送出；或把標題加上 `[下架]` 後儲存。
-- **重新上架**：留言 `#上架`，或把標題的 `[下架]` 刪除後儲存。
-- 約 1–2 分鐘生效；看不到請硬重新整理（`Cmd/Ctrl+Shift+R`）。
-- 注意：**關閉 Issue 不等於下架**。
+你**不需要**管理權限，只要對自己的%20Issue%20下指令，Actions%20會自動幫你從網站移除：
+-%20**下架**：在你的%20Issue%20留言區輸入%20`#下架`（放最前面）送出；或把標題加上%20`[下架]`%20後儲存。
+-%20**重新上架**：留言%20`#上架`，或把標題的%20`[下架]`%20刪除後儲存。
+-%20約%201–2%20分鐘生效；看不到請硬重新整理（`Cmd/Ctrl+Shift+R`）。
+-%20注意：**關閉%20Issue%20不等於下架**。
 
-> 完整圖文說明見根目錄 [`下架指南.md`](./下架指南.md)。
+>%20完整圖文說明見%20[`下架指南.md`](./下架指南.md)。
+
+---
+
+## 🤖 請 AI 助理幫你提交（免網頁填表）
+
+一般用戶**不用懂指令**：把一段話貼給「已連接你 GitHub 的 AI 助理」，它會自動幫你建立符合格式的 Issue（帶 `edu-app` 標籤、HTML 放最後一欄），Actions 再自動發佈。若沒有這類助理，直接用網頁表單填也很快。
+> 技術上建立 Issue 走 API／`gh`，**不是** `git push`（SSH 只能推檔案）。
+完整圖文見 [`AI-Agent提交指南.md`](./AI-Agent提交指南.md)。
 
 ---
 

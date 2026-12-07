@@ -111,6 +111,43 @@
   </div>
 </section>
 
+<!-- 請 AI 助理幫你提交（免填表） -->
+<section class="max-w-7xl mx-auto px-4 pb-2">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🤖</span>
+      <h2 class="text-lg font-black">請 AI 助理幫你提交（免網頁填表）</h2>
+    </div>
+    <p class="text-sm text-slate-300/80 mt-1 mb-3"><b>不用懂任何指令。</b>把下面這段話貼給一個「已連接你 GitHub 的 AI 助理」，它就會自動幫你把作品建立成 Issue 並發佈到網站。若沒有這類助理，直接用右上角「➕ 透過 Issue 提交作品」的網頁表單，一個欄一個欄填也很快。</p>
+    <div class="flex items-center justify-between mb-2">
+      <div class="font-bold text-cyan-300 text-sm">📋 把這段話貼給你的 AI 助理</div>
+      <button id="copyAgentCmd" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg">複製這段話</button>
+    </div>
+    <pre id="agentCmd" class="text-xs sm:text-sm bg-slate-950 border border-slate-800 rounded-xl p-4 whitespace-pre-wrap text-slate-300 leading-relaxed">請幫我把下面這個單一 HTML 檔案，提交到「香港學界 AI 教育共學平台」的 GitHub 倉庫 rockfulam/aieduhub，建立一個帶 edu-app 標籤的 Issue（欄位依平台表單格式：作者/學校、適用學段、所屬科目、作品一句話簡介、💡如何寫Prompt、🏫課堂教學用途，最後一欄放完整 HTML）。建立後請回我預覽連結。
+
+作者/學校：____
+適用學段：中學
+所屬科目：數學科
+作品一句話簡介：____
+💡 如何寫 Prompt（可留空）：____
+🏫 課堂教學用途（可留空）：____
+
+完整 HTML：
+（把整份 HTML 貼在這裡）</pre>
+    <a id="agentGuideLink" target="_blank" rel="noopener" class="inline-block mt-3 text-cyan-400 text-sm font-bold hover:underline">📄 查看完整提交指南 →</a>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="max-w-7xl mx-auto px-4 mt-2">
+  <div class="relative">
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">🔍</span>
+    <input id="search" type="search" autocomplete="off"
+      class="w-full bg-slate-900 border-2 border-slate-700 focus:border-cyan-500 rounded-2xl py-3.5 pl-12 pr-4 text-base text-slate-100 placeholder-slate-500 outline-none"
+      placeholder="搜尋作品：名稱 / 科目 / 學校 / 關鍵字…">
+  </div>
+</section>
+
 <!-- LEVEL SWITCHER -->
 <section class="max-w-7xl mx-auto px-4">
   <h2 class="text-sm font-bold text-slate-400 mb-3 tracking-wider">第一層 · 按學段分類</h2>
@@ -212,7 +249,7 @@
     {k:'中學',label:'🎓 中學教育 (Secondary)',cls:'from-sky-500 to-blue-500'},
     {k:'跨學段通用',label:'🌐 跨學段通用',cls:'from-amber-500 to-orange-500'}
   ];
-  let games=[], state={level:'all',subject:'all'};
+  let games=[], state={level:'all',subject:'all',q:''};
 
   // detect owner/repo
   function detectRepo(){
@@ -223,6 +260,7 @@
   const {owner,repo}=detectRepo();
   document.getElementById('btnRepo').href=`https://github.com/${owner}/${repo}`;
   document.getElementById('guideLink').href=`https://github.com/${owner}/${repo}/blob/main/下架指南.md`;
+  document.getElementById('agentGuideLink').href=`https://github.com/${owner}/${repo}/blob/main/AI-Agent提交指南.md`;
   document.getElementById('btnSubmit').href=`https://github.com/${owner}/${repo}/issues/new?template=submit_edu_app.yml`;
 
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -237,13 +275,20 @@
     return [...new Set(games.map(g=>g.subject))];
   }
   function filtered(){
-    return games.filter(g=>(state.level==='all'||g.level===state.level)&&(state.subject==='all'||g.subject===state.subject));
+    const q=state.q.trim().toLowerCase();
+    return games.filter(g=>{
+      const okL=state.level==='all'||g.level===state.level;
+      const okS=state.subject==='all'||g.subject===state.subject;
+      const okQ=!q||[g.title,g.subject,g.author,g.description,g.level].join(' ').toLowerCase().includes(q);
+      return okL&&okS&&okQ;
+    });
   }
 
   function syncQuery(){
     const params=new URLSearchParams();
     if(state.level!=='all')params.set('level',state.level);
     if(state.subject!=='all')params.set('subject',state.subject);
+    if(state.q.trim())params.set('q',state.q.trim());
     const qs=params.toString();
     history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
   }
@@ -281,15 +326,15 @@
   function renderCards(){
     const list=filtered();const el=document.getElementById('cards');el.innerHTML='';
     document.getElementById('empty').classList.toggle('hidden',list.length>0);
-    document.getElementById('resultInfo').textContent=`顯示 ${list.length} 款作品 · 學段：${LEVELS.find(L=>L.k===state.level).label} · 科目：${state.subject==='all'?'全部':state.subject}`;
+    document.getElementById('resultInfo').textContent=`顯示 ${list.length} 款作品 · 學段：${LEVELS.find(L=>L.k===state.level).label} · 科目：${state.subject==='all'?'全部':state.subject}${state.q.trim()?' · 搜尋：'+state.q.trim():''}`;
     list.forEach(g=>{
       const c=document.createElement('div');
       c.className='bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col hover:border-slate-600 transition fade-in';
       c.innerHTML=`
         <div class="flex flex-wrap gap-2 mb-3">
-          ${badge(g.level,levelColor(g.level))}<span data-subj="${esc(g.subject)}" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-200 cursor-pointer hover:ring-2 hover:ring-cyan-400" title="篩選同科目所有遊戲">${esc(g.subject)} 🔎</span>
+          ${badge(g.level,levelColor(g.level))}<span data-subj="${esc(g.subject)}" class="text-xs font-bold px-2 py-0.5 rounded-full border border-cyan-500/40 bg-slate-700/40 text-cyan-200 cursor-pointer underline underline-offset-2 decoration-dotted decoration-cyan-400/70 hover:bg-cyan-500/20 hover:ring-2 hover:ring-cyan-400" title="篩選同科目所有遊戲">${esc(g.subject)} 🔎 篩選</span>
         </div>
-        <h3 class="font-bold text-lg leading-snug">${esc(g.title)}</h3>
+        <h3 class="font-bold text-lg leading-snug"><span data-open="${esc(g.id)}" class="cursor-pointer hover:text-cyan-300 hover:underline" title="點擊開啟預覽">${esc(g.title)}</span></h3>
         <div class="text-xs text-slate-400 mt-1">👤 ${esc(g.author)}</div>
         <p class="text-sm text-slate-400 mt-2 flex-1">${esc(g.description)}</p>
         <div class="text-xs text-cyan-400 mt-2">💬 ${(g.prompts||[]).length} 則 Prompt / 教學留言</div>
@@ -354,14 +399,26 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}
     else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
   };
+  document.getElementById('copyAgentCmd').onclick=()=>{
+    const t=document.getElementById('agentCmd').textContent;
+    const b=document.getElementById('copyAgentCmd');
+    const done=()=>{const o=b.textContent;b.textContent='已複製 ✓';setTimeout(()=>b.textContent=o,1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}
+    else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+  };
+
+  // 搜尋框：即時過濾卡片
+  const searchEl=document.getElementById('search');
+  searchEl.addEventListener('input',e=>{state.q=e.target.value;renderCards();syncQuery();});
 
   // load
   fetch('games.json?cb='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
     games=data;
     const sp=new URLSearchParams(location.search);
-    const lvl=sp.get('level');const subj=sp.get('subject');
+    const lvl=sp.get('level');const subj=sp.get('subject');const q=sp.get('q');
     if(lvl&&LEVELS.find(L=>L.k===lvl))state.level=lvl;
     if(subj)state.subject=subj;
+    if(q){state.q=q;searchEl.value=q;}
     render();
     const app=sp.get('app');
     if(app&&games.find(g=>g.id===app))openModal(app);
