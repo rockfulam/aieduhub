@@ -13,93 +13,122 @@
 <style>
   body{font-family:'Noto Sans TC','PingFang TC',system-ui,sans-serif}
   .glass{backdrop-filter:blur(8px)}
-  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#475569;border-radius:8px}
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
   .fade-in{animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="bg-gradient-to-b from-sky-50 via-white to-slate-100 text-slate-800 min-h-screen">
 
 <!-- NAV -->
-<header class="sticky top-0 z-40 bg-slate-900/80 glass border-b border-slate-800">
+<header class="sticky top-0 z-40 bg-white/85 glass border-b border-slate-200">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2">
       <span class="text-2xl">🤖</span>
       <div>
-        <div class="font-black leading-tight">HK AI EDU HUB</div>
-        <div class="text-xs text-slate-400 leading-tight">香港學界 AI 教育共學平台</div>
+        <div class="font-black leading-tight text-slate-800">HK AI EDU HUB</div>
+        <div class="text-xs text-slate-500 leading-tight">香港學界 AI 教育共學平台</div>
       </div>
     </div>
     <div class="flex items-center gap-2">
       <a id="btnSubmit" target="_blank" rel="noopener"
-         class="hidden sm:inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg">
+         class="hidden sm:inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg shadow-sm">
         ➕ 透過 Issue 提交作品
       </a>
       <a id="btnRepo" target="_blank" rel="noopener"
-         class="inline-flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold px-3 py-2 rounded-lg">
+         class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 border border-slate-300 text-sm font-bold px-3 py-2 rounded-lg text-slate-700 shadow-sm">
         ⭐ GitHub 倉庫
       </a>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="max-w-7xl mx-auto px-4 pt-10 pb-6">
-  <div class="text-center max-w-3xl mx-auto">
-    <span class="inline-block text-xs font-bold tracking-widest text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 rounded-full px-3 py-1 mb-4">開源 · 共學 · 學界協作</span>
-    <h1 class="text-3xl sm:text-4xl font-black leading-tight">匯聚香港學界的 <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">AI 教育學習案例集</span></h1>
-    <p class="text-slate-400 mt-4 leading-relaxed">把各校老師與學生用 AI 製作的碎片化小遊戲與自學網頁集合在一起，互相學習、互相啟發。透過 <b class="text-slate-200">GitHub Issue 提交 HTML</b>、<b class="text-slate-200">Comment 分享 Prompt</b>，系統自動發佈為 GitHub Pages 預覽。</p>
-  </div>
+<!-- ===== 作品展示（放前面） ===== -->
+<main class="max-w-7xl mx-auto px-4 pt-6">
 
-  <!-- 3 STEPS -->
-  <div class="grid sm:grid-cols-3 gap-4 mt-8">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-      <div class="text-2xl">① 📝</div>
-      <div class="font-bold mt-2">GitHub Issue 提交 HTML</div>
-      <p class="text-sm text-slate-400 mt-1">用提交表單選擇學段、科目，貼上單頁 HTML 程式碼。</p>
+  <!-- SEARCH -->
+  <section class="mb-5">
+    <div class="relative">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">🔍</span>
+      <input id="search" type="search" autocomplete="off"
+        class="w-full bg-white border-2 border-slate-200 focus:border-cyan-500 rounded-2xl py-3.5 pl-12 pr-4 text-base text-slate-800 placeholder-slate-400 outline-none shadow-sm"
+        placeholder="搜尋作品：名稱 / 科目 / 學校 / 關鍵字…">
     </div>
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-      <div class="text-2xl">② 💬</div>
-      <div class="font-bold mt-2">Issue Comment 分享 Prompt</div>
-      <p class="text-sm text-slate-400 mt-1">在留言區補充「如何寫 Prompt」與「課堂教學用途」。</p>
-    </div>
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-      <div class="text-2xl">③ 🚀</div>
-      <div class="font-bold mt-2">Pages 自動生成預覽</div>
-      <p class="text-sm text-slate-400 mt-1">GitHub Actions 自動發佈網頁並附帶回連 Issue 連結。</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- 老師指引：向 AI 索取可直接提交的成果 -->
-<section class="max-w-7xl mx-auto px-4 pb-2">
-  <div class="bg-gradient-to-br from-indigo-950 to-slate-900 border border-indigo-800/60 rounded-2xl p-6">
-    <div class="flex items-center gap-2">
-      <span class="text-2xl">🧑‍🏫</span>
-      <h2 class="text-lg font-black">給老師：請 AI 一次給你「可直接提交」的三樣東西</h2>
+  <!-- LEVEL SWITCHER -->
+  <section>
+    <h2 class="text-sm font-bold text-slate-500 mb-3 tracking-wider">第一層 · 按學段分類</h2>
+    <div id="levels" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- SUBJECT FILTER -->
+  <section class="mt-6">
+    <h2 class="text-sm font-bold text-slate-500 mb-3 tracking-wider">第二層 · 香港教育局（EDB）熱門科目</h2>
+    <div id="subjects" class="flex flex-wrap gap-2"></div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="mt-6 pb-10">
+    <div id="resultInfo" class="text-sm text-slate-500 mb-3"></div>
+    <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="empty" class="hidden text-center py-16 text-slate-400">此分類暫無作品，歡迎用上方按鈕提交第一款！🎉</div>
+  </section>
+
+</main>
+
+<!-- ===== 說明（放下面） ===== -->
+<div class="max-w-7xl mx-auto px-4">
+
+  <!-- HERO / 介紹 -->
+  <section class="py-8 border-t border-slate-200">
+    <div class="text-center max-w-3xl mx-auto">
+      <span class="inline-block text-xs font-bold tracking-widest text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-full px-3 py-1 mb-4">開源 · 共學 · 學界協作</span>
+      <h1 class="text-3xl sm:text-4xl font-black leading-tight text-slate-800">匯聚香港學界的 <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-500">AI 教育學習案例集</span></h1>
+      <p class="text-slate-500 mt-4 leading-relaxed">把各校老師與學生用 AI 製作的碎片化小遊戲與自學網頁集合在一起，互相學習、互相啟發。透過 <b class="text-slate-700">GitHub Issue 提交 HTML</b>、<b class="text-slate-700">Comment 分享 Prompt</b>，系統自動發佈為 GitHub Pages 預覽。</p>
     </div>
-    <p class="text-sm text-slate-300/80 mt-1 mb-4">生成遊戲時，在 Prompt 裡明確要求 AI 輸出下面三項，之後提交 Issue 與網站展示就會完整又順暢。</p>
-    <div class="grid sm:grid-cols-3 gap-3 text-sm">
-      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-        <div class="font-bold text-indigo-300 mb-1">① 完整 HTML 源碼</div>
-        <p class="text-slate-300">要 AI 給<b>單一 HTML 檔案</b>（<b>可用外部 JS／CDN</b>，如 three.js；建議鎖定版本並加入載入失敗備援）、手機可用，可整份複製貼進「單頁 HTML 完整程式碼」欄。</p>
+    <div class="grid sm:grid-cols-3 gap-4 mt-8">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl">① 📝</div><div class="font-bold mt-2 text-slate-800">GitHub Issue 提交 HTML</div>
+        <p class="text-sm text-slate-500 mt-1">用提交表單選擇學段、科目，貼上單頁 HTML 程式碼。</p>
       </div>
-      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-        <div class="font-bold text-indigo-300 mb-1">② 完整 Prompt</div>
-        <p class="text-slate-300">要 AI 把使用的提示詞<b>原文完整列出</b>，方便你複製到「💡 如何寫 Prompt」欄或 Issue 留言。</p>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl">② 💬</div><div class="font-bold mt-2 text-slate-800">Issue Comment 分享 Prompt</div>
+        <p class="text-sm text-slate-500 mt-1">在留言區補充「如何寫 Prompt」與「課堂教學用途」。</p>
       </div>
-      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
-        <div class="font-bold text-indigo-300 mb-1">③ 遊戲介紹</div>
-        <p class="text-slate-300">要 AI 附上：<b>作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途</b>。</p>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl">③ 🚀</div><div class="font-bold mt-2 text-slate-800">Pages 自動生成預覽</div>
+        <p class="text-sm text-slate-500 mt-1">GitHub Actions 自動發佈網頁並附帶回連 Issue 連結。</p>
       </div>
     </div>
-    <p class="text-xs text-amber-300/90 mt-3">💡 提示：校園網路偶爾會封鎖某些 CDN，擔心離線/被擋時可改用純 Canvas 或把庫 inline；另沙盒預覽不支援 localStorage（用「🌐 獨立網頁」開啟則正常）。</p>
-    <div class="mt-4">
-      <div class="flex items-center justify-between mb-2">
-        <div class="font-bold text-cyan-300 text-sm">📋 可複製的「給 AI 的 Prompt 範本」</div>
-        <button id="copyPromptTpl" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg">複製範本</button>
+  </section>
+
+  <!-- 老師指引 -->
+  <section class="py-6">
+    <div class="bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-200 rounded-2xl p-6">
+      <div class="flex items-center gap-2"><span class="text-2xl">🧑‍🏫</span><h2 class="text-lg font-black text-slate-800">給老師：請 AI 一次給你「可直接提交」的三樣東西</h2></div>
+      <p class="text-sm text-slate-600 mt-1 mb-4">生成遊戲時，在 Prompt 裡明確要求 AI 輸出下面三項，之後提交 Issue 與網站展示就會完整又順暢。</p>
+      <div class="grid sm:grid-cols-3 gap-3 text-sm">
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="font-bold text-indigo-600 mb-1">① 完整 HTML 源碼</div>
+          <p class="text-slate-600">要 AI 給<b>單一 HTML 檔案</b>（<b>可用外部 JS／CDN</b>，如 three.js；建議鎖定版本並加入載入失敗備援）、手機可用，可整份複製貼進「單頁 HTML 完整程式碼」欄。</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="font-bold text-indigo-600 mb-1">② 完整 Prompt</div>
+          <p class="text-slate-600">要 AI 把使用的提示詞<b>原文完整列出</b>，方便你複製到「💡 如何寫 Prompt」欄或 Issue 留言。</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="font-bold text-indigo-600 mb-1">③ 遊戲介紹</div>
+          <p class="text-slate-600">要 AI 附上：<b>作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途</b>。</p>
+        </div>
       </div>
-      <pre id="promptTpl" class="text-xs sm:text-sm bg-slate-950 border border-slate-800 rounded-xl p-4 whitespace-pre-wrap text-slate-300 leading-relaxed">請幫我製作一個【適用學段：____】【科目：____】的互動教學小遊戲／自學工具，主題：____。
+      <p class="text-xs text-amber-600 mt-3">💡 提示：校園網路偶爾會封鎖某些 CDN，擔心離線/被擋時可改用純 Canvas 或把庫 inline；另沙盒預覽不支援 localStorage（用「🌐 獨立網頁」開啟則正常）。</p>
+      <div class="mt-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="font-bold text-cyan-700 text-sm">📋 可複製的「給 AI 的 Prompt 範本」</div>
+          <button id="copyPromptTpl" class="text-xs bg-white hover:bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 shadow-sm">複製範本</button>
+        </div>
+        <pre id="promptTpl" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl p-4 whitespace-pre-wrap text-slate-700 leading-relaxed">請幫我製作一個【適用學段：____】【科目：____】的互動教學小遊戲／自學工具，主題：____。
 完成後請依序輸出以下三樣，方便我提交到「香港學界 AI 教育共學平台」：
 
 1. 完整 HTML 源碼：單一 HTML 檔案，可使用外部 JS／CDN（例如 three.js，請鎖定版本並加入載入失敗備援），手機可用、可整份複製貼上。
@@ -107,23 +136,20 @@
 3. 遊戲介紹：包含 作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途（各 1–2 句）。
 
 請用「1. / 2. / 3.」清楚分段，方便我複製。</pre>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 請 AI 助理幫你提交（免填表） -->
-<section class="max-w-7xl mx-auto px-4 pb-2">
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-    <div class="flex items-center gap-2">
-      <span class="text-2xl">🤖</span>
-      <h2 class="text-lg font-black">請 AI 助理幫你提交（免網頁填表）</h2>
-    </div>
-    <p class="text-sm text-slate-300/80 mt-1 mb-3"><b>不用懂任何指令。</b>把下面這段話貼給一個「已連接你 GitHub 的 AI 助理」，它就會自動幫你把作品建立成 Issue 並發佈到網站。若沒有這類助理，直接用右上角「➕ 透過 Issue 提交作品」的網頁表單，一個欄一個欄填也很快。</p>
-    <div class="flex items-center justify-between mb-2">
-      <div class="font-bold text-cyan-300 text-sm">📋 把這段話貼給你的 AI 助理</div>
-      <button id="copyAgentCmd" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg">複製這段話</button>
-    </div>
-    <pre id="agentCmd" class="text-xs sm:text-sm bg-slate-950 border border-slate-800 rounded-xl p-4 whitespace-pre-wrap text-slate-300 leading-relaxed">請幫我把下面這個單一 HTML 檔案，提交到「香港學界 AI 教育共學平台」的 GitHub 倉庫 rockfulam/aieduhub，建立一個帶 edu-app 標籤的 Issue（欄位依平台表單格式：作者/學校、適用學段、所屬科目、作品一句話簡介、💡如何寫Prompt、🏫課堂教學用途，最後一欄放完整 HTML）。建立後請回我預覽連結。
+  <!-- AI 助理提交 -->
+  <section class="py-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-2"><span class="text-2xl">🤖</span><h2 class="text-lg font-black text-slate-800">請 AI 助理幫你提交（免網頁填表）</h2></div>
+      <p class="text-sm text-slate-600 mt-1 mb-3"><b>不用懂任何指令。</b>把下面這段話貼給一個「已連接你 GitHub 的 AI 助理」，它就會自動幫你把作品建立成 Issue 並發佈到網站。若沒有這類助理，直接用右上角「➕ 透過 Issue 提交作品」的網頁表單，一個欄一個欄填也很快。</p>
+      <div class="flex items-center justify-between mb-2">
+        <div class="font-bold text-cyan-700 text-sm">📋 把這段話貼給你的 AI 助理</div>
+        <button id="copyAgentCmd" class="text-xs bg-white hover:bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 shadow-sm">複製這段話</button>
+      </div>
+      <pre id="agentCmd" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl p-4 whitespace-pre-wrap text-slate-700 leading-relaxed">請幫我把下面這個單一 HTML 檔案，提交到「香港學界 AI 教育共學平台」的 GitHub 倉庫 rockfulam/aieduhub，建立一個帶 edu-app 標籤的 Issue（欄位依平台表單格式：作者/學校、適用學段、所屬科目、作品一句話簡介、💡如何寫Prompt、🏫課堂教學用途，最後一欄放完整 HTML）。建立後請回我預覽連結。
 
 作者/學校：____
 適用學段：中學
@@ -134,73 +160,65 @@
 
 完整 HTML：
 （把整份 HTML 貼在這裡）</pre>
-    <a id="agentGuideLink" target="_blank" rel="noopener" class="inline-block mt-3 text-cyan-400 text-sm font-bold hover:underline">📄 查看完整提交指南 →</a>
-  </div>
-</section>
+      <a id="agentGuideLink" target="_blank" rel="noopener" class="inline-block mt-3 text-cyan-700 text-sm font-bold hover:underline">📄 查看完整提交指南 →</a>
+    </div>
+  </section>
 
-<!-- SEARCH -->
-<section class="max-w-7xl mx-auto px-4 mt-2">
-  <div class="relative">
-    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">🔍</span>
-    <input id="search" type="search" autocomplete="off"
-      class="w-full bg-slate-900 border-2 border-slate-700 focus:border-cyan-500 rounded-2xl py-3.5 pl-12 pr-4 text-base text-slate-100 placeholder-slate-500 outline-none"
-      placeholder="搜尋作品：名稱 / 科目 / 學校 / 關鍵字…">
-  </div>
-</section>
+  <!-- 下架指南 -->
+  <section class="py-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center gap-2"><span class="text-2xl">🗑️</span><h2 class="text-lg font-black text-slate-800">如何下架／重新上架自己的作品</h2></div>
+      <p class="text-sm text-slate-600 mt-1 mb-4">不需要管理權限，只要對<b class="text-slate-800">你自己的 Issue</b> 下指令，系統會自動幫你從網站移除。</p>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="font-bold text-rose-600 mb-2">下架（兩種擇一）</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600">
+            <li>打開你提交的 Issue，在留言區輸入 <code class="bg-slate-200 px-1 rounded">#下架</code>（放最前面）送出</li>
+            <li>或把標題加上 <code class="bg-slate-200 px-1 rounded">[下架]</code> 再儲存</li>
+            <li>約 1–2 分鐘自動生效，Issue 會收到「🗑️ 已下架」回覆</li>
+          </ol>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="font-bold text-emerald-600 mb-2">重新上架</div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600">
+            <li>在留言區輸入 <code class="bg-slate-200 px-1 rounded">#上架</code> 送出</li>
+            <li>或把標題的 <code class="bg-slate-200 px-1 rounded">[下架]</code> 刪除再儲存</li>
+          </ol>
+          <div class="mt-3 text-amber-600 text-xs">⚠️ 關閉 Issue 不等於下架；看不到更新請硬重新整理（Cmd/Ctrl+Shift+R）。</div>
+        </div>
+      </div>
+      <a id="guideLink" target="_blank" rel="noopener" class="inline-block mt-4 text-cyan-700 text-sm font-bold hover:underline">📄 查看完整下架指南 →</a>
+    </div>
+  </section>
 
-<!-- LEVEL SWITCHER -->
-<section class="max-w-7xl mx-auto px-4">
-  <h2 class="text-sm font-bold text-slate-400 mb-3 tracking-wider">第一層 · 按學段分類</h2>
-  <div id="levels" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
-</section>
-
-<!-- SUBJECT FILTER -->
-<section class="max-w-7xl mx-auto px-4 mt-6">
-  <h2 class="text-sm font-bold text-slate-400 mb-3 tracking-wider">第二層 · 香港教育局（EDB）熱門科目</h2>
-  <div id="subjects" class="flex flex-wrap gap-2"></div>
-</section>
-
-<!-- CARDS -->
-<section class="max-w-7xl mx-auto px-4 mt-6 pb-16">
-  <div id="resultInfo" class="text-sm text-slate-400 mb-3"></div>
-  <div id="cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  <div id="empty" class="hidden text-center py-16 text-slate-500">此分類暫無作品，歡迎用上方按鈕提交第一款！🎉</div>
-</section>
+</div>
 
 <!-- MODAL -->
-<div id="modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-2 sm:p-6">
-  <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden fade-in">
-    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-      <div class="font-bold truncate" id="mTitle">預覽</div>
-      <button id="mClose" class="text-slate-400 hover:text-white text-2xl leading-none px-2">✕</button>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-2 sm:p-6">
+  <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+      <div class="font-bold truncate text-slate-800" id="mTitle">預覽</div>
+      <button id="mClose" class="text-slate-400 hover:text-slate-800 text-2xl leading-none px-2">✕</button>
     </div>
     <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
-      <!-- iframe -->
-      <div class="md:w-[70%] bg-slate-950 flex flex-col">
-        <div class="flex items-center justify-between px-3 py-2 text-xs text-slate-400 border-b border-slate-800">
+      <div class="md:w-[70%] bg-slate-100 flex flex-col">
+        <div class="flex items-center justify-between px-3 py-2 text-xs text-slate-500 border-b border-slate-200 bg-white">
           <span>🔒 安全沙盒 Iframe 預覽</span>
-          <a id="mFull" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">🌐 獨立全螢幕網頁 ↗</a>
+          <a id="mFull" target="_blank" rel="noopener" class="text-cyan-600 hover:underline">🌐 獨立全螢幕網頁 ↗</a>
         </div>
         <iframe id="mFrame" sandbox="allow-scripts allow-modals allow-forms allow-popups" class="flex-1 w-full bg-white" title="preview"></iframe>
       </div>
-      <!-- info -->
-      <div class="md:w-[30%] border-t md:border-t-0 md:border-l border-slate-800 overflow-y-auto p-4">
+      <div class="md:w-[30%] border-t md:border-t-0 md:border-l border-slate-200 overflow-y-auto p-4">
         <div id="mBadges" class="flex flex-wrap gap-2 mb-3"></div>
-        <div class="text-sm text-slate-400 mb-1">作者 / 學校</div>
-        <div class="font-bold mb-3" id="mAuthor">—</div>
-        <div class="text-sm text-slate-400 mb-1">簡介</div>
-        <p class="text-sm mb-4" id="mDesc">—</p>
-        <a id="mIssue" target="_blank" rel="noopener"
-           class="block text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg mb-2">
-          🔗 回到 GitHub Issue 留言 / 睇源碼
-        </a>
-        <a id="mCode" target="_blank" rel="noopener"
-           class="block text-center bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold px-3 py-2 rounded-lg mb-5">
-          📂 查看 HTML 源碼
-        </a>
+        <div class="text-sm text-slate-500 mb-1">作者 / 學校</div>
+        <div class="font-bold mb-3 text-slate-800" id="mAuthor">—</div>
+        <div class="text-sm text-slate-500 mb-1">簡介</div>
+        <p class="text-sm mb-4 text-slate-700" id="mDesc">—</p>
+        <a id="mIssue" target="_blank" rel="noopener" class="block text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg mb-2">🔗 回到 GitHub Issue 留言 / 睇源碼</a>
+        <a id="mCode" target="_blank" rel="noopener" class="block text-center bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-bold px-3 py-2 rounded-lg mb-5">📂 查看 HTML 源碼</a>
         <div class="flex items-center justify-between mb-2">
-          <div class="font-bold text-cyan-300">💡 如何 Prompt 與教學用途</div>
-          <button id="mCopyAll" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2 py-1 rounded">複製全部</button>
+          <div class="font-bold text-cyan-700">💡 如何 Prompt 與教學用途</div>
+          <button id="mCopyAll" class="text-xs bg-white hover:bg-slate-50 border border-slate-300 px-2 py-1 rounded text-slate-700">複製全部</button>
         </div>
         <div id="mPrompts" class="space-y-3"></div>
       </div>
@@ -208,34 +226,7 @@
   </div>
 </div>
 
-<!-- 下架指南（作者自助） -->
-<section class="max-w-7xl mx-auto px-4 pb-10">
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-    <h2 class="text-xl font-black mb-1">🗑️ 如何下架／重新上架自己的作品</h2>
-    <p class="text-sm text-slate-400 mb-4">不需要管理權限，只要對<b class="text-slate-200">你自己的 Issue</b> 下指令，系統會自動幫你從網站移除。</p>
-    <div class="grid sm:grid-cols-2 gap-4 text-sm">
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
-        <div class="font-bold text-red-300 mb-2">下架（兩種擇一）</div>
-        <ol class="list-decimal list-inside space-y-1 text-slate-300">
-          <li>打開你提交的 Issue，在留言區輸入 <code class="bg-slate-800 px-1 rounded">#下架</code>（放最前面）送出</li>
-          <li>或把標題加上 <code class="bg-slate-800 px-1 rounded">[下架]</code> 再儲存</li>
-          <li>約 1–2 分鐘自動生效，Issue 會收到「🗑️ 已下架」回覆</li>
-        </ol>
-      </div>
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
-        <div class="font-bold text-emerald-300 mb-2">重新上架</div>
-        <ol class="list-decimal list-inside space-y-1 text-slate-300">
-          <li>在留言區輸入 <code class="bg-slate-800 px-1 rounded">#上架</code> 送出</li>
-          <li>或把標題的 <code class="bg-slate-800 px-1 rounded">[下架]</code> 刪除再儲存</li>
-        </ol>
-        <div class="mt-3 text-amber-300 text-xs">⚠️ 關閉 Issue 不等於下架；看不到更新請硬重新整理（Cmd/Ctrl+Shift+R）。</div>
-      </div>
-    </div>
-    <a id="guideLink" target="_blank" rel="noopener" class="inline-block mt-4 text-cyan-400 text-sm font-bold hover:underline">📄 查看完整下架指南 →</a>
-  </div>
-</section>
-
-<footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+<footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-400">
   香港學界 AI 教育共學平台 · 以 GitHub Issue + Actions + Pages 打造的開源共學實驗
 </footer>
 
@@ -251,7 +242,6 @@
   ];
   let games=[], state={level:'all',subject:'all',q:''};
 
-  // detect owner/repo
   function detectRepo(){
     const h=location.hostname;
     if(h.endsWith('github.io')){return {owner:h.split('.')[0], repo:location.pathname.split('/')[1]||''};}
@@ -259,13 +249,12 @@
   }
   const {owner,repo}=detectRepo();
   document.getElementById('btnRepo').href=`https://github.com/${owner}/${repo}`;
+  document.getElementById('btnSubmit').href=`https://github.com/${owner}/${repo}/issues/new?template=submit_edu_app.yml`;
   document.getElementById('guideLink').href=`https://github.com/${owner}/${repo}/blob/main/下架指南.md`;
   document.getElementById('agentGuideLink').href=`https://github.com/${owner}/${repo}/blob/main/AI-Agent提交指南.md`;
-  document.getElementById('btnSubmit').href=`https://github.com/${owner}/${repo}/issues/new?template=submit_edu_app.yml`;
 
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  // minimal markdown-ish render for prompts (bold + newlines)
-  function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code class="bg-slate-800 px-1 rounded">$1</code>').replace(/\n/g,'<br>');}
+  function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code class="bg-slate-200 px-1 rounded">$1</code>').replace(/\n/g,'<br>');}
   const countBy=l=>l==='all'?games.length:games.filter(g=>g.level===l).length;
 
   function subjectList(){
@@ -283,7 +272,6 @@
       return okL&&okS&&okQ;
     });
   }
-
   function syncQuery(){
     const params=new URLSearchParams();
     if(state.level!=='all')params.set('level',state.level);
@@ -293,14 +281,15 @@
     history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
   }
   function setFilter(lvl,subj){state.level=lvl;state.subject=subj;render();syncQuery();}
-  function selectSubject(s){state.level='all';state.subject=s;render();syncQuery();document.getElementById('cards').scrollIntoView({behavior:'smooth',block:'start'});}
+  function selectSubject(s){state.level='all';state.subject=s;render();syncQuery();document.querySelector('main').scrollIntoView({behavior:'smooth',block:'start'});}
+
   function renderLevels(){
     const el=document.getElementById('levels');el.innerHTML='';
     LEVELS.forEach(L=>{
       const on=state.level===L.k;
       const d=document.createElement('button');
-      d.className=`rounded-2xl p-4 text-left font-bold border transition ${on?'bg-gradient-to-br '+L.cls+' border-transparent text-white shadow-lg':'bg-slate-900 border-slate-800 hover:border-slate-600'}`;
-      d.innerHTML=`<div class="text-base">${L.label}</div><div class="text-xs ${on?'text-white/80':'text-slate-400'} mt-1">${countBy(L.k)} 款作品</div>`;
+      d.className=`rounded-2xl p-4 text-left font-bold border transition shadow-sm ${on?'bg-gradient-to-br '+L.cls+' border-transparent text-white shadow-md':'bg-white border-slate-200 hover:border-slate-400 text-slate-700'}`;
+      d.innerHTML=`<div class="text-base">${L.label}</div><div class="text-xs ${on?'text-white/90':'text-slate-500'} mt-1">${countBy(L.k)} 款作品</div>`;
       d.onclick=()=>setFilter(L.k,'all');
       el.appendChild(d);
     });
@@ -313,15 +302,15 @@
       const key=s==='all'?'all':s;const label=s==='all'?allLabel:s;
       const on=state.subject===key;
       const b=document.createElement('button');
-      b.className=`px-3 py-1.5 rounded-full text-sm font-medium border transition ${on?'bg-cyan-500 text-slate-950 border-cyan-500':'bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-500'}`;
+      b.className=`px-3 py-1.5 rounded-full text-sm font-medium border transition shadow-sm ${on?'bg-cyan-500 text-white border-cyan-500':'bg-white border-slate-300 text-slate-600 hover:border-cyan-500'}`;
       const cnt=key==='all'?games.filter(g=>state.level==='all'||g.level===state.level).length:games.filter(g=>(state.level==='all'||g.level===state.level)&&g.subject===key).length;
-      b.innerHTML=`${esc(label)} <span class="opacity-60">${cnt}</span>`;
+      b.innerHTML=`${esc(label)} <span class="opacity-70">${cnt}</span>`;
       b.onclick=()=>setFilter(state.level,key);
       el.appendChild(b);
     });
   }
   function badge(text,color){return `<span class="text-xs font-bold px-2 py-0.5 rounded-full ${color}">${esc(text)}</span>`;}
-  function levelColor(l){return l==='小學'?'bg-emerald-500/20 text-emerald-300':l==='中學'?'bg-sky-500/20 text-sky-300':'bg-amber-500/20 text-amber-300';}
+  function levelColor(l){return l==='小學'?'bg-emerald-100 text-emerald-700':l==='中學'?'bg-sky-100 text-sky-700':'bg-amber-100 text-amber-700';}
 
   function renderCards(){
     const list=filtered();const el=document.getElementById('cards');el.innerHTML='';
@@ -329,20 +318,20 @@
     document.getElementById('resultInfo').textContent=`顯示 ${list.length} 款作品 · 學段：${LEVELS.find(L=>L.k===state.level).label} · 科目：${state.subject==='all'?'全部':state.subject}${state.q.trim()?' · 搜尋：'+state.q.trim():''}`;
     list.forEach(g=>{
       const c=document.createElement('div');
-      c.className='bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col hover:border-slate-600 transition fade-in';
+      c.className='bg-white border border-slate-200 rounded-2xl p-5 flex flex-col shadow-sm hover:shadow-md hover:border-slate-300 transition fade-in';
       c.innerHTML=`
         <div class="flex flex-wrap gap-2 mb-3">
-          ${badge(g.level,levelColor(g.level))}<span data-subj="${esc(g.subject)}" class="text-xs font-bold px-2 py-0.5 rounded-full border border-cyan-500/40 bg-slate-700/40 text-cyan-200 cursor-pointer underline underline-offset-2 decoration-dotted decoration-cyan-400/70 hover:bg-cyan-500/20 hover:ring-2 hover:ring-cyan-400" title="篩選同科目所有遊戲">${esc(g.subject)} 🔎 篩選</span>
+          ${badge(g.level,levelColor(g.level))}<span data-subj="${esc(g.subject)}" class="text-xs font-bold px-2 py-0.5 rounded-full border border-cyan-300 bg-cyan-50 text-cyan-700 cursor-pointer underline underline-offset-2 decoration-dotted decoration-cyan-500/70 hover:bg-cyan-100" title="篩選同科目所有遊戲">${esc(g.subject)} 🔎 篩選</span>
         </div>
-        <h3 class="font-bold text-lg leading-snug"><span data-open="${esc(g.id)}" class="cursor-pointer hover:text-cyan-300 hover:underline" title="點擊開啟預覽">${esc(g.title)}</span></h3>
-        <div class="text-xs text-slate-400 mt-1">👤 ${esc(g.author)}</div>
-        <p class="text-sm text-slate-400 mt-2 flex-1">${esc(g.description)}</p>
-        <div class="text-xs text-cyan-400 mt-2">💬 ${(g.prompts||[]).length} 則 Prompt / 教學留言</div>
+        <h3 class="font-bold text-lg leading-snug text-slate-800"><span data-open="${esc(g.id)}" class="cursor-pointer hover:text-cyan-600 hover:underline" title="點擊開啟預覽">${esc(g.title)}</span></h3>
+        <div class="text-xs text-slate-500 mt-1">👤 ${esc(g.author)}</div>
+        <p class="text-sm text-slate-600 mt-2 flex-1">${esc(g.description)}</p>
+        <div class="text-xs text-cyan-700 mt-2">💬 ${(g.prompts||[]).length} 則 Prompt / 教學留言</div>
         <div class="grid grid-cols-1 gap-2 mt-4">
-          <button data-open="${esc(g.id)}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg">▶️ 網站沙盒預覽 & 睇 Prompt</button>
+          <button data-open="${esc(g.id)}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-3 py-2 rounded-lg shadow-sm">▶️ 網站沙盒預覽 & 睇 Prompt</button>
           <div class="grid grid-cols-2 gap-2">
-            <a href="${esc(g.raw_page_url)}" target="_blank" rel="noopener" class="text-center bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold px-2 py-2 rounded-lg">🌐 獨立網頁</a>
-            <a href="${esc(g.github_issue_url)}" target="_blank" rel="noopener" class="text-center bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold px-2 py-2 rounded-lg">🔗 Issue 原址</a>
+            <a href="${esc(g.raw_page_url)}" target="_blank" rel="noopener" class="text-center bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-bold px-2 py-2 rounded-lg">🌐 獨立網頁</a>
+            <a href="${esc(g.github_issue_url)}" target="_blank" rel="noopener" class="text-center bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-bold px-2 py-2 rounded-lg">🔗 Issue 原址</a>
           </div>
         </div>`;
       el.appendChild(c);
@@ -352,7 +341,6 @@
   }
   function render(){renderLevels();renderSubjects();renderCards();}
 
-  // modal
   function openModal(id){
     const g=games.find(x=>x.id===id);if(!g)return;
     document.getElementById('mTitle').textContent=g.title;
@@ -362,15 +350,15 @@
     document.getElementById('mCode').href=g.github_code_url;
     document.getElementById('mAuthor').textContent=g.author;
     document.getElementById('mDesc').textContent=g.description;
-    document.getElementById('mBadges').innerHTML=badge(g.level,levelColor(g.level))+badge(g.subject,'bg-slate-700/50 text-slate-200');
+    document.getElementById('mBadges').innerHTML=badge(g.level,levelColor(g.level))+badge(g.subject,'bg-slate-100 text-slate-600');
     const pw=document.getElementById('mPrompts');pw.innerHTML='';
     (g.prompts||[]).forEach((p,i)=>{
       const d=document.createElement('div');
-      d.className='bg-slate-950 border border-slate-800 rounded-xl p-3';
-      d.innerHTML=`<div class="flex items-center gap-2 mb-2"><img src="${esc(p.avatar)}" class="w-6 h-6 rounded-full bg-slate-700" onerror="this.style.visibility='hidden'"><span class="text-xs text-slate-400">@${esc(p.user)}</span></div><div class="text-sm leading-relaxed">${md(p.body)}</div>`;
+      d.className='bg-slate-50 border border-slate-200 rounded-xl p-3';
+      d.innerHTML=`<div class="flex items-center gap-2 mb-2"><img src="${esc(p.avatar)}" class="w-6 h-6 rounded-full bg-slate-200" onerror="this.style.visibility='hidden'"><span class="text-xs text-slate-500">@${esc(p.user)}</span></div><div class="text-sm leading-relaxed text-slate-700">${md(p.body)}</div>`;
       pw.appendChild(d);
     });
-    if(!(g.prompts||[]).length){pw.innerHTML='<div class="text-sm text-slate-500">作者尚未在 Issue 留言分享 Prompt。歡迎去 Issue 補充！</div>';}
+    if(!(g.prompts||[]).length){pw.innerHTML='<div class="text-sm text-slate-400">作者尚未留言分享 Prompt。歡迎去 Issue 補充！</div>';}
     document.getElementById('modal').classList.remove('hidden');
     document.body.style.overflow='hidden';
     history.replaceState(null,'','?app='+encodeURIComponent(id));
@@ -390,8 +378,6 @@
     navigator.clipboard&&navigator.clipboard.writeText(txt);
     const b=document.getElementById('mCopyAll');const o=b.textContent;b.textContent='已複製 ✓';setTimeout(()=>b.textContent=o,1500);
   };
-
-  // 老師指引：複製「給 AI 的 Prompt 範本」
   document.getElementById('copyPromptTpl').onclick=()=>{
     const t=document.getElementById('promptTpl').textContent;
     const b=document.getElementById('copyPromptTpl');
@@ -407,11 +393,9 @@
     else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
   };
 
-  // 搜尋框：即時過濾卡片
   const searchEl=document.getElementById('search');
   searchEl.addEventListener('input',e=>{state.q=e.target.value;renderCards();syncQuery();});
 
-  // load
   fetch('games.json?cb='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
     games=data;
     const sp=new URLSearchParams(location.search);
@@ -423,7 +407,7 @@
     const app=sp.get('app');
     if(app&&games.find(g=>g.id===app))openModal(app);
   }).catch(()=>{
-    document.getElementById('cards').innerHTML='<div class="col-span-full text-center text-slate-500 py-10">未能載入 games.json（請透過本地伺服器或已部署的 GitHub Pages 開啟）。</div>';
+    document.getElementById('cards').innerHTML='<div class="col-span-full text-center text-slate-400 py-10">未能載入 games.json（請透過本地伺服器或已部署的 GitHub Pages 開啟）。</div>';
   });
 </script>
 </body>
