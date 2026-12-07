@@ -29,7 +29,7 @@ jobs:
             let games = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
             const orphans = [];
             for (const g of games) {
-              if (!g.issue_number) continue; // demo-* 沒有對應 Issue，跳過
+              if (!/^app-/.test(g.id) || !g.issue_number) continue; // 只掃 app-*（Issue 驅動），demo-* 一律跳過
               try {
                 await github.rest.issues.get({ owner, repo, issue_number: g.issue_number });
               } catch (e) {

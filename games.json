@@ -24,7 +24,6 @@
   },
   {
     "id": "demo-circuit",
-    "issue_number": 1,
     "title": "電路與導電探究實驗",
     "level": "小學",
     "subject": "小學科學科",
@@ -53,7 +52,6 @@
   },
   {
     "id": "demo-solarterms",
-    "issue_number": 2,
     "title": "二十四節氣與中華文化互動卡",
     "level": "小學",
     "subject": "小學人文科",
@@ -73,5 +71,55 @@
       }
     ],
     "updated_at": "2026-11-18T03:20:00.000Z"
+  },
+  {
+    "id": "demo-tangent",
+    "title": "DSE 函數與微積分切線可視化",
+    "level": "中學",
+    "subject": "數學科",
+    "author": "英華書院 黃同學 (5C)",
+    "description": "拖動滑桿即時繪製三次函數、切點與切線，並顯示導數 f′(x₀) 的斜率。",
+    "path": "games/demo-tangent/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=demo-tangent",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/demo-tangent/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/demo-tangent/index.html",
+    "prompts": [
+      {
+        "user": "rockfulam",
+        "avatar": "https://github.com/rockfulam.png",
+        "body": "💡 **我用的 Prompt**：\n「用 HTML5 Canvas 做一個 DSE 微積分教學工具：f(x)=ax³+bx²+cx+d，有 5 個滑桿控制 a,b,c,d 和切點 x₀。画出函數曲線、切線，並即時顯示 f(x₀)、導數 f′(x₀) 與切線方程。深色主題、科學感。」\n\n🏫 **課堂用途**：中六 M2 / 數學科『微積分』導入導數幾何意義，學生親手拖動理解斜率變化。",
+        "updated_at": "2026-11-25T06:10:00.000Z"
+      },
+      {
+        "user": "moe-helper",
+        "avatar": "https://github.com/identicons/moe-helper.png",
+        "body": "好正！我加咗呢個做課後自學工具，同學可以睇住切線點樣隨住 x₀ 移動而變斜，比板書直觀好多。",
+        "updated_at": "2026-11-26T11:05:00.000Z"
+      }
+    ],
+    "updated_at": "2026-11-26T11:05:00.000Z"
+  },
+  {
+    "id": "demo-binary",
+    "title": "二進制與邏輯門闖關遊戲",
+    "level": "中學",
+    "subject": "資訊及通訊科技 ICT",
+    "author": "迦密中學 IT 學會",
+    "description": "結合十進位轉二進位的 8-bit 開關遊戲與 AND/OR/XOR/NAND/NOT 邏輯門真值表闖關。",
+    "path": "games/demo-binary/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=demo-binary",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/demo-binary/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/demo-binary/index.html",
+    "prompts": [
+      {
+        "user": "rockfulam",
+        "avatar": "https://github.com/rockfulam.png",
+        "body": "💡 **我用的 Prompt**：\n「做一個中學 ICT 數制與邏輯門練習遊戲，分兩個 Tab：(1) 二進制轉換：給一個 0-255 的十進位數，用 8 個可點擊的 bit 開關（標示權重 128..1）拼出正確二進位並檢查；(2) 邏輯門：隨機出 AND/OR/XOR/NAND/NOT 題，給輸入 A、B 讓學生選輸出。有計分和即時回饋。賽博/科技風深色主題。」\n\n🏫 **課堂用途**：DSE ICT / 電腦科學『數制系統』與『邏輯閘』鞏固練習，可作小測或課後遊戲化複習。",
+        "updated_at": "2026-11-28T08:30:00.000Z"
+      }
+    ],
+    "updated_at": "2026-11-28T08:30:00.000Z"
   }
 ]
