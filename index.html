@@ -131,6 +131,33 @@
   </div>
 </div>
 
+<!-- 下架指南（作者自助） -->
+<section class="max-w-7xl mx-auto px-4 pb-10">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+    <h2 class="text-xl font-black mb-1">🗑️ 如何下架／重新上架自己的作品</h2>
+    <p class="text-sm text-slate-400 mb-4">不需要管理權限，只要對<b class="text-slate-200">你自己的 Issue</b> 下指令，系統會自動幫你從網站移除。</p>
+    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+        <div class="font-bold text-red-300 mb-2">下架（兩種擇一）</div>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>打開你提交的 Issue，在留言區輸入 <code class="bg-slate-800 px-1 rounded">#下架</code>（放最前面）送出</li>
+          <li>或把標題加上 <code class="bg-slate-800 px-1 rounded">[下架]</code> 再儲存</li>
+          <li>約 1–2 分鐘自動生效，Issue 會收到「🗑️ 已下架」回覆</li>
+        </ol>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+        <div class="font-bold text-emerald-300 mb-2">重新上架</div>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>在留言區輸入 <code class="bg-slate-800 px-1 rounded">#上架</code> 送出</li>
+          <li>或把標題的 <code class="bg-slate-800 px-1 rounded">[下架]</code> 刪除再儲存</li>
+        </ol>
+        <div class="mt-3 text-amber-300 text-xs">⚠️ 關閉 Issue 不等於下架；看不到更新請硬重新整理（Cmd/Ctrl+Shift+R）。</div>
+      </div>
+    </div>
+    <a id="guideLink" target="_blank" rel="noopener" class="inline-block mt-4 text-cyan-400 text-sm font-bold hover:underline">📄 查看完整下架指南 →</a>
+  </div>
+</section>
+
 <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
   香港學界 AI 教育共學平台 · 以 GitHub Issue + Actions + Pages 打造的開源共學實驗
 </footer>
@@ -155,6 +182,7 @@
   }
   const {owner,repo}=detectRepo();
   document.getElementById('btnRepo').href=`https://github.com/${owner}/${repo}`;
+  document.getElementById('guideLink').href=`https://github.com/${owner}/${repo}/blob/main/下架指南.md`;
   document.getElementById('btnSubmit').href=`https://github.com/${owner}/${repo}/issues/new?template=submit_edu_app.yml`;
 
   const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -210,7 +238,7 @@
       c.className='bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col hover:border-slate-600 transition fade-in';
       c.innerHTML=`
         <div class="flex flex-wrap gap-2 mb-3">
-          ${badge(g.level,levelColor(g.level))}${badge(g.subject,'bg-slate-700/50 text-slate-200')}
+          ${badge(g.level,levelColor(g.level))}<span data-open="${esc(g.id)}" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-200 cursor-pointer hover:ring-2 hover:ring-cyan-400" title="點擊開啟預覽">${esc(g.subject)} 🔍</span>
         </div>
         <h3 class="font-bold text-lg leading-snug">${esc(g.title)}</h3>
         <div class="text-xs text-slate-400 mt-1">👤 ${esc(g.author)}</div>
@@ -269,7 +297,7 @@
   };
 
   // load
-  fetch('games.json').then(r=>r.json()).then(data=>{
+  fetch('games.json?cb='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
     games=data;render();
     const app=new URLSearchParams(location.search).get('app');
     if(app&&games.find(g=>g.id===app))openModal(app);

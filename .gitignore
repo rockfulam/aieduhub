@@ -6,3 +6,7 @@ agent.md
 
 # OS / editor
 .DS_Store
+
+# Local submission helper files (not published to the repo)
+submission/
+

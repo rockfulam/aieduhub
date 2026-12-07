@@ -27,10 +27,11 @@ jobs:
 
             const issue = context.payload.issue;
             const issueNumber = issue.number;
-            const issueTitle = issue.title.replace('[AI教學作品]:', '').trim();
             const issueBody = issue.body || '';
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const slug = `app-${issueNumber}`;
+            const jsonPath = 'games.json';
 
             const extractField = (label) => {
               const regex = new RegExp(`### ${label}\\s+([\\s\\S]*?)(?=###|$)`);
@@ -38,10 +39,32 @@ jobs:
               return match ? match[1].trim() : '';
             };
 
+            // ===== 下架偵測（作者自助）：標題含 [下架]，或本次留言以 #下架 開頭 =====
+            const isCommentEvent = context.eventName === 'issue_comment';
+            const commentBody = isCommentEvent && context.payload.comment ? (context.payload.comment.body || '') : '';
+            const removeRequested = (issue.title || '').includes('[下架]') || commentBody.trim().startsWith('#下架');
+
+            if (removeRequested) {
+              let games = [];
+              if (fs.existsSync(jsonPath)) { try { games = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch (e) { games = []; } }
+              const before = games.length;
+              games = games.filter(g => g.id !== slug);
+              fs.writeFileSync(jsonPath, JSON.stringify(games, null, 2), 'utf8');
+              const appDir = path.join('games', slug);
+              if (fs.existsSync(appDir)) fs.rmSync(appDir, { recursive: true, force: true });
+              const removed = games.length !== before;
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: issueNumber,
+                body: `🗑️ **已下架**：作品 \`${slug}\` 已從共學平台移除（清單${removed ? '已刪除' : '原本不在'}、預覽檔案已移除）。\n如需**重新上架**：移除標題中的 \`[下架]\`（或留言 \`#上架\`）並儲存，系統會自動重新發佈。`
+              });
+              return; // 結束，不再執行上傳流程
+            }
+
+            // ===== 上架 / 更新流程 =====
+            const issueTitle = issue.title.replace('[AI教學作品]:', '').replace('[下架]', '').trim();
             const author = extractField('作者 \\/ 學校名稱') || issue.user.login;
             const level = extractField('適用學段') || '中學';
             const rawSubject = extractField('所屬科目（參考香港教育局熱門科目）') || '數學科';
-            // 清理科目名稱括號說明，例如 "小學科學科 (小學)" -> "小學科學科"
             const subject = rawSubject.replace(/\s*\(.*?\)\s*/g, '').trim();
             const description = extractField('作品一句話簡介') || '學界共享 AI 教學工具';
             let rawCode = extractField('單頁 HTML 完整程式碼');
@@ -51,45 +74,37 @@ jobs:
               rawCode = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${rawCode}</body></html>`;
             }
 
-            // 抓取該 Issue 下所有的 Comments（Prompt 與用途說明）
-            const commentsRes = await github.rest.issues.listComments({
-              owner,
-              repo,
-              issue_number: issueNumber
-            });
-
-            const promptNotes = commentsRes.data
+            const commentsRes = await github.rest.issues.listComments({ owner, repo, issue_number: issueNumber });
+            let promptNotes = commentsRes.data
               .filter(c => !c.body.includes('🎉 **作品已自動發佈至香港學界 AI 教育共學平台**'))
-              .map(c => ({
-                user: c.user.login,
-                avatar: c.user.avatar_url,
-                body: c.body,
-                updated_at: c.updated_at
-              }));
+              .filter(c => !/^\s*#[上下]架/.test(c.body))
+              .map(c => ({ user: c.user.login, avatar: c.user.avatar_url, body: c.body, updated_at: c.updated_at }));
 
-            const slug = `app-${issueNumber}`;
-            const appDir = path.join('games', slug);
-            if (!fs.existsSync(appDir)) {
-              fs.mkdirSync(appDir, { recursive: true });
+            const formPrompt = extractField('💡 如何寫 Prompt（提示詞，可選）');
+            const formUsage = extractField('🏫 課堂教學用途（可選）');
+            if (formPrompt || formUsage) {
+              promptNotes.unshift({
+                user: issue.user.login,
+                avatar: issue.user.avatar_url,
+                body: [formPrompt, formUsage].filter(Boolean).join('\n\n'),
+                updated_at: issue.updated_at
+              });
             }
+
+            const appDir = path.join('games', slug);
+            if (!fs.existsSync(appDir)) fs.mkdirSync(appDir, { recursive: true });
             const filePath = `games/${slug}/index.html`;
             fs.writeFileSync(filePath, rawCode, 'utf8');
 
-            const jsonPath = 'games.json';
             let games = [];
-            if (fs.existsSync(jsonPath)) {
-              try { games = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch (e) { games = []; }
-            }
+            if (fs.existsSync(jsonPath)) { try { games = JSON.parse(fs.readFileSync(jsonPath, 'utf8')); } catch (e) { games = []; } }
 
             const pageBaseUrl = `https://${owner}.github.io/${repo}`;
             const newEntry = {
               id: slug,
               issue_number: issueNumber,
               title: issueTitle || `AI 教學作品 #${issueNumber}`,
-              level,
-              subject,
-              author,
-              description,
+              level, subject, author, description,
               path: filePath,
               preview_url: `${pageBaseUrl}/?app=${slug}`,
               raw_page_url: `${pageBaseUrl}/${filePath}`,
@@ -98,22 +113,14 @@ jobs:
               prompts: promptNotes,
               updated_at: new Date().toISOString()
             };
-
             const existingIdx = games.findIndex(g => g.id === slug);
-            if (existingIdx > -1) {
-              games[existingIdx] = newEntry;
-            } else {
-              games.unshift(newEntry);
-            }
-
+            if (existingIdx > -1) games[existingIdx] = newEntry; else games.unshift(newEntry);
             fs.writeFileSync(jsonPath, JSON.stringify(games, null, 2), 'utf8');
 
             if (context.eventName === 'issues' && context.payload.action === 'opened') {
               await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: issueNumber,
-                body: `🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：${level} ➔ ${subject}\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](${newEntry.preview_url})\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](${newEntry.raw_page_url})\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](${newEntry.github_code_url})\n\n---\n💡 **下一步：請在此 Issue 下方繼續留言（Comment）**，分享您生成此工具的 **AI Prompt（提示詞）** 與 **課堂教學用途**，系統會即時將您的留言同步展示在網站上！`
+                owner, repo, issue_number: issueNumber,
+                body: `🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：${level} ➔ ${subject}\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](${newEntry.preview_url})\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](${newEntry.raw_page_url})\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](${newEntry.github_code_url})\n\n---\n💡 想補充更多 Prompt／教學用途，歡迎在下方留言；**要下架自己的作品**，在留言輸入 \`#下架\`（或標題加 \`[下架]\`）即可。`
               });
             }
 
@@ -121,7 +128,7 @@ jobs:
         run: |
           git config --global user.name "edu-ai-bot"
           git config --global user.email "bot@users.noreply.github.com"
-          git add games/ games.json
+          git add -A games/ games.json
           git commit -m "Auto-sync app & prompts from Issue #${{ github.event.issue.number }}" || exit 0
           # actions/checkout 會進入 detached HEAD，需明確推到預設分支
           git push origin HEAD:main
