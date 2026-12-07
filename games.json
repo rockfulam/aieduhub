@@ -1,21 +1,5 @@
 [
   {
-    "id": "app-2",
-    "issue_number": 2,
-    "title": "AI 教學作品 #2",
-    "level": "小學",
-    "subject": "數學科",
-    "author": "數學打地鼠",
-    "description": "60 秒限時數學打地鼠：點正確答案累積 Combo，答錯換題扣分，時間到可參加需另填新姓名的新人挑戰，並有排行榜。",
-    "path": "games/app-2/index.html",
-    "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-2",
-    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-2/index.html",
-    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues/2",
-    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/app-2/index.html",
-    "prompts": [],
-    "updated_at": "2026-12-07T01:26:23.839Z"
-  },
-  {
     "id": "app-1",
     "issue_number": 1,
     "title": "數學打地鼠 · 連擊挑戰",
