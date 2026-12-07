@@ -1,0 +1,58 @@
+name: Orphan Sweep (清理已刪除 Issue 的作品)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'   # 每天 03:00 UTC（= 香港 11:00）自動掃一次；想更密集可改 '0 */6 * * *'（每 6 小時）
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Detect & remove orphaned apps
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const owner = context.repo.owner, repo = context.repo.repo;
+            const jsonPath = 'games.json';
+            if (!fs.existsSync(jsonPath)) { core.info('no games.json'); return; }
+
+            let games = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+            const orphans = [];
+            for (const g of games) {
+              if (!g.issue_number) continue; // demo-* 沒有對應 Issue，跳過
+              try {
+                await github.rest.issues.get({ owner, repo, issue_number: g.issue_number });
+              } catch (e) {
+                if (e.status === 404) orphans.push(g.id);
+                else core.warning(`檢查 ${g.id} 失敗: ${e.status}`);
+              }
+            }
+
+            if (!orphans.length) { core.info('無孤兒作品，不需清理'); return; }
+
+            games = games.filter(g => !orphans.includes(g.id));
+            fs.writeFileSync(jsonPath, JSON.stringify(games, null, 2) + '\n', 'utf8');
+            for (const id of orphans) {
+              const dir = path.join('games', id);
+              if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true });
+            }
+            core.info(`將移除孤兒作品: ${orphans.join(', ')}`);
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain games.json games/)" ]; then echo "無變更"; exit 0; fi
+          git config --global user.name "edu-ai-bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add -A games.json games/
+          git commit -m "Orphan sweep: remove apps whose Issue was deleted" || exit 0
+          git push origin HEAD:main
