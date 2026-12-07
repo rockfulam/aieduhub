@@ -71,6 +71,45 @@
   </div>
 </section>
 
+<!-- 老師指引：向 AI 索取可直接提交的成果 -->
+<section class="max-w-7xl mx-auto px-4 pb-2">
+  <div class="bg-gradient-to-br from-indigo-950 to-slate-900 border border-indigo-800/60 rounded-2xl p-6">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🧑‍🏫</span>
+      <h2 class="text-lg font-black">給老師：請 AI 一次給你「可直接提交」的三樣東西</h2>
+    </div>
+    <p class="text-sm text-slate-300/80 mt-1 mb-4">生成遊戲時，在 Prompt 裡明確要求 AI 輸出下面三項，之後提交 Issue 與網站展示就會完整又順暢。</p>
+    <div class="grid sm:grid-cols-3 gap-3 text-sm">
+      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+        <div class="font-bold text-indigo-300 mb-1">① 完整 HTML 源碼</div>
+        <p class="text-slate-300">要 AI 給<b>單一 HTML 檔案</b>、純 HTML/CSS/JS、<b>不引用外部 CDN／連結</b>、手機可用，可整份複製貼進「單頁 HTML 完整程式碼」欄。</p>
+      </div>
+      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+        <div class="font-bold text-indigo-300 mb-1">② 完整 Prompt</div>
+        <p class="text-slate-300">要 AI 把使用的提示詞<b>原文完整列出</b>，方便你複製到「💡 如何寫 Prompt」欄或 Issue 留言。</p>
+      </div>
+      <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
+        <div class="font-bold text-indigo-300 mb-1">③ 遊戲介紹</div>
+        <p class="text-slate-300">要 AI 附上：<b>作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途</b>。</p>
+      </div>
+    </div>
+    <div class="mt-4">
+      <div class="flex items-center justify-between mb-2">
+        <div class="font-bold text-cyan-300 text-sm">📋 可複製的「給 AI 的 Prompt 範本」</div>
+        <button id="copyPromptTpl" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg">複製範本</button>
+      </div>
+      <pre id="promptTpl" class="text-xs sm:text-sm bg-slate-950 border border-slate-800 rounded-xl p-4 whitespace-pre-wrap text-slate-300 leading-relaxed">請幫我製作一個【適用學段：____】【科目：____】的互動教學小遊戲／自學工具，主題：____。
+完成後請依序輸出以下三樣，方便我提交到「香港學界 AI 教育共學平台」：
+
+1. 完整 HTML 源碼：單一 HTML 檔案、純 HTML/CSS/JS、不要引用任何外部 CDN 或連結、手機可用、可整份複製貼上。
+2. 完整 Prompt：把你生成此作品時建議使用的提示詞原文完整列出（我要複製到平台的 Prompt 欄位）。
+3. 遊戲介紹：包含 作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途（各 1–2 句）。
+
+請用「1. / 2. / 3.」清楚分段，方便我複製。</pre>
+    </div>
+  </div>
+</section>
+
 <!-- LEVEL SWITCHER -->
 <section class="max-w-7xl mx-auto px-4">
   <h2 class="text-sm font-bold text-slate-400 mb-3 tracking-wider">第一層 · 按學段分類</h2>
@@ -294,6 +333,15 @@
     const txt=g&&g.prompts?g.prompts.map(p=>p.body).join('\n\n---\n\n'):'';
     navigator.clipboard&&navigator.clipboard.writeText(txt);
     const b=document.getElementById('mCopyAll');const o=b.textContent;b.textContent='已複製 ✓';setTimeout(()=>b.textContent=o,1500);
+  };
+
+  // 老師指引：複製「給 AI 的 Prompt 範本」
+  document.getElementById('copyPromptTpl').onclick=()=>{
+    const t=document.getElementById('promptTpl').textContent;
+    const b=document.getElementById('copyPromptTpl');
+    const done=()=>{const o=b.textContent;b.textContent='已複製 ✓';setTimeout(()=>b.textContent=o,1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}
+    else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
   };
 
   // load

@@ -7,12 +7,12 @@ body:
     attributes:
       value: |
         ### 歡迎加入香港學界 AI 教育共學平台！
-        請在下方填寫您的作品資訊與 HTML 代碼。**提交 Issue 後，請直接在 Issue 下方的「Comment（留言區）」貼上您使用的 AI Prompt（提示詞）與課堂教學用途**，系統會自動將您的留言同步到展示網站上！
+        請填寫作品資訊與 HTML 代碼。你可以在下方「💡 如何寫 Prompt」與「🏫 課堂教學用途」**直接填寫（可選）**；**也可以在提交後到 Issue 的「Comment（留言區）」補充**。兩種來源都會同步顯示在展示網站上！
   - type: input
     id: author
     attributes:
       label: "作者 / 學校名稱"
-      placeholder: "例如：培僑中學 Rock 老師 / 4A 陳同學"
+      placeholder: "例如：香港學校 Rock 老師 / 4A 陳同學"
     validations:
       required: true
   - type: dropdown
@@ -61,6 +61,22 @@ body:
       placeholder: "請簡述這個工具如何幫助學生自學或輔助老師教學..."
     validations:
       required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: "💡 如何寫 Prompt（提示詞，可選）"
+      description: "貼上你生成此作品時使用的 AI 提示詞。留空也可以，改到 Issue 留言區補充同樣會顯示。"
+      placeholder: "例如：請用單一 HTML 檔案做一個……（描述功能、風格、限制）"
+    validations:
+      required: false
+  - type: textarea
+    id: usage
+    attributes:
+      label: "🏫 課堂教學用途（可選）"
+      description: "說明這個工具如何用在課堂或學生自學。留空也可以，改到 Issue 留言區補充同樣會顯示。"
+      placeholder: "例如：中一數學科口算热身、分組競賽……"
+    validations:
+      required: false
   - type: textarea
     id: html_code
     attributes:
