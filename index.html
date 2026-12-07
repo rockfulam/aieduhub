@@ -82,7 +82,7 @@
     <div class="grid sm:grid-cols-3 gap-3 text-sm">
       <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
         <div class="font-bold text-indigo-300 mb-1">① 完整 HTML 源碼</div>
-        <p class="text-slate-300">要 AI 給<b>單一 HTML 檔案</b>、純 HTML/CSS/JS、<b>不引用外部 CDN／連結</b>、手機可用，可整份複製貼進「單頁 HTML 完整程式碼」欄。</p>
+        <p class="text-slate-300">要 AI 給<b>單一 HTML 檔案</b>（<b>可用外部 JS／CDN</b>，如 three.js；建議鎖定版本並加入載入失敗備援）、手機可用，可整份複製貼進「單頁 HTML 完整程式碼」欄。</p>
       </div>
       <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-4">
         <div class="font-bold text-indigo-300 mb-1">② 完整 Prompt</div>
@@ -93,6 +93,7 @@
         <p class="text-slate-300">要 AI 附上：<b>作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途</b>。</p>
       </div>
     </div>
+    <p class="text-xs text-amber-300/90 mt-3">💡 提示：校園網路偶爾會封鎖某些 CDN，擔心離線/被擋時可改用純 Canvas 或把庫 inline；另沙盒預覽不支援 localStorage（用「🌐 獨立網頁」開啟則正常）。</p>
     <div class="mt-4">
       <div class="flex items-center justify-between mb-2">
         <div class="font-bold text-cyan-300 text-sm">📋 可複製的「給 AI 的 Prompt 範本」</div>
@@ -101,7 +102,7 @@
       <pre id="promptTpl" class="text-xs sm:text-sm bg-slate-950 border border-slate-800 rounded-xl p-4 whitespace-pre-wrap text-slate-300 leading-relaxed">請幫我製作一個【適用學段：____】【科目：____】的互動教學小遊戲／自學工具，主題：____。
 完成後請依序輸出以下三樣，方便我提交到「香港學界 AI 教育共學平台」：
 
-1. 完整 HTML 源碼：單一 HTML 檔案、純 HTML/CSS/JS、不要引用任何外部 CDN 或連結、手機可用、可整份複製貼上。
+1. 完整 HTML 源碼：單一 HTML 檔案，可使用外部 JS／CDN（例如 three.js，請鎖定版本並加入載入失敗備援），手機可用、可整份複製貼上。
 2. 完整 Prompt：把你生成此作品時建議使用的提示詞原文完整列出（我要複製到平台的 Prompt 欄位）。
 3. 遊戲介紹：包含 作品標題、一句話簡介、適用學段、所屬科目、課堂教學用途（各 1–2 句）。
 
@@ -239,6 +240,15 @@
     return games.filter(g=>(state.level==='all'||g.level===state.level)&&(state.subject==='all'||g.subject===state.subject));
   }
 
+  function syncQuery(){
+    const params=new URLSearchParams();
+    if(state.level!=='all')params.set('level',state.level);
+    if(state.subject!=='all')params.set('subject',state.subject);
+    const qs=params.toString();
+    history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
+  }
+  function setFilter(lvl,subj){state.level=lvl;state.subject=subj;render();syncQuery();}
+  function selectSubject(s){state.level='all';state.subject=s;render();syncQuery();document.getElementById('cards').scrollIntoView({behavior:'smooth',block:'start'});}
   function renderLevels(){
     const el=document.getElementById('levels');el.innerHTML='';
     LEVELS.forEach(L=>{
@@ -246,7 +256,7 @@
       const d=document.createElement('button');
       d.className=`rounded-2xl p-4 text-left font-bold border transition ${on?'bg-gradient-to-br '+L.cls+' border-transparent text-white shadow-lg':'bg-slate-900 border-slate-800 hover:border-slate-600'}`;
       d.innerHTML=`<div class="text-base">${L.label}</div><div class="text-xs ${on?'text-white/80':'text-slate-400'} mt-1">${countBy(L.k)} 款作品</div>`;
-      d.onclick=()=>{state.level=L.k;state.subject='all';render();};
+      d.onclick=()=>setFilter(L.k,'all');
       el.appendChild(d);
     });
   }
@@ -261,7 +271,7 @@
       b.className=`px-3 py-1.5 rounded-full text-sm font-medium border transition ${on?'bg-cyan-500 text-slate-950 border-cyan-500':'bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-500'}`;
       const cnt=key==='all'?games.filter(g=>state.level==='all'||g.level===state.level).length:games.filter(g=>(state.level==='all'||g.level===state.level)&&g.subject===key).length;
       b.innerHTML=`${esc(label)} <span class="opacity-60">${cnt}</span>`;
-      b.onclick=()=>{state.subject=key;render();};
+      b.onclick=()=>setFilter(state.level,key);
       el.appendChild(b);
     });
   }
@@ -277,7 +287,7 @@
       c.className='bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col hover:border-slate-600 transition fade-in';
       c.innerHTML=`
         <div class="flex flex-wrap gap-2 mb-3">
-          ${badge(g.level,levelColor(g.level))}<span data-open="${esc(g.id)}" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-200 cursor-pointer hover:ring-2 hover:ring-cyan-400" title="點擊開啟預覽">${esc(g.subject)} 🔍</span>
+          ${badge(g.level,levelColor(g.level))}<span data-subj="${esc(g.subject)}" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-700/50 text-slate-200 cursor-pointer hover:ring-2 hover:ring-cyan-400" title="篩選同科目所有遊戲">${esc(g.subject)} 🔎</span>
         </div>
         <h3 class="font-bold text-lg leading-snug">${esc(g.title)}</h3>
         <div class="text-xs text-slate-400 mt-1">👤 ${esc(g.author)}</div>
@@ -293,6 +303,7 @@
       el.appendChild(c);
     });
     el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openModal(b.dataset.open));
+    el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>selectSubject(b.dataset.subj));
   }
   function render(){renderLevels();renderSubjects();renderCards();}
 
@@ -346,8 +357,13 @@
 
   // load
   fetch('games.json?cb='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
-    games=data;render();
-    const app=new URLSearchParams(location.search).get('app');
+    games=data;
+    const sp=new URLSearchParams(location.search);
+    const lvl=sp.get('level');const subj=sp.get('subject');
+    if(lvl&&LEVELS.find(L=>L.k===lvl))state.level=lvl;
+    if(subj)state.subject=subj;
+    render();
+    const app=sp.get('app');
     if(app&&games.find(g=>g.id===app))openModal(app);
   }).catch(()=>{
     document.getElementById('cards').innerHTML='<div class="col-span-full text-center text-slate-500 py-10">未能載入 games.json（請透過本地伺服器或已部署的 GitHub Pages 開啟）。</div>';
