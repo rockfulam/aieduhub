@@ -1,5 +1,29 @@
 [
   {
+    "id": "app-5",
+    "issue_number": 5,
+    "title": "小學生讀默書工具",
+    "level": "小學",
+    "subject": "英國語文",
+    "author": "香港學校 Rock",
+    "description": "自訂英文默書聽寫，可以播放文本聲音，速度",
+    "path": "games/app-5/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-5",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-5/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues/5",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/app-5/index.html",
+    "prompts": [
+      {
+        "user": "rockfulam",
+        "avatar": "https://avatars.githubusercontent.com/u/44453644?v=4",
+        "body": "角色：你是一位精通前端開發（HTML/CSS/JS）與教育科技（EdTech）的專家。\n任務：製作一個適合小學生、適配手機端瀏覽的「自訂英文默書聽寫網頁」。\n\n核心功能要求：\n1. 進入網頁時，首先提供一個大型文本輸入框（Textarea），允許家長或老師貼上任意英文段落或輸入詞彙，並預載 Minions 課文作為預設值。\n2. 提供兩個按鈕：「👉 當作【詞彙】默寫」與「👉 當作【段落】默寫」。\n   - 【詞彙】模式：根據換行、逗號、分號、頓號自動拆分單字/短語。\n   - 【段落】模式：利用正則表達式，自動根據句號（.）、問號（?）、驚嘆號（!）與換行符將段落切分為適合小學生的完整句子。\n3. 聽寫練習介面要求：\n   - 頂部有進度條及「第 X / Y 題」指示。\n   - 支援 Web Speech API（瀏覽器語音發聲技術），提供「播放 🔊」及「慢速 🔁」按鈕。\n   - 允許自由選擇手機系統內置的各國英語發音人（英音/美音），並可滑動調節基本語速。\n   - 提供「顯示/隱藏答案」功能，方便在紙上默寫的學生對照。\n   - 提供「自動批改 ✔️」功能：將學生在輸入框打的英文與標準答案進行對比（不計標點大小寫差異），用綠色標記正確單字、紅色刪除線標記拼錯/多寫的單字、灰色底標記漏寫的單字，並自動計算得分。\n4. UI 視覺設計：採用現代、亮麗、多色彩且大字體的手機友好的圓角卡片風格（Responsive Mobile-first Design），無廣告，免安裝，單一 HTML 檔案即可運行。\n\n給家長學生自己練習默書",
+        "updated_at": "2026-12-08T03:34:54Z"
+      }
+    ],
+    "updated_at": "2026-12-08T03:35:01.919Z",
+    "qr_url": "https://rockfulam.github.io/aieduhub/games/app-5/qr.png"
+  },
+  {
     "id": "app-4",
     "issue_number": 4,
     "title": "海嘯成因與風險",
