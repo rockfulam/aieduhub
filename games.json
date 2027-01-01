@@ -1,5 +1,29 @@
 [
   {
+    "id": "app-6",
+    "issue_number": 6,
+    "title": "地球運動 3D 互動課堂",
+    "level": "中學",
+    "subject": "物理",
+    "author": "香港中學 Rock",
+    "description": "一個以真實天文幾何計算驅動的單頁互動網頁（繁體中文，初中物理程度）太陽、地球公轉軌道與二分二至位置、自轉＋公轉同時進行、晨昏線（日夜半球）、太陽直射點、月球繞地與觀察者位置",
+    "path": "games/app-6/index.html",
+    "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-6",
+    "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-6/index.html",
+    "github_issue_url": "https://github.com/rockfulam/aieduhub/issues/6",
+    "github_code_url": "https://github.com/rockfulam/aieduhub/blob/main/games/app-6/index.html",
+    "prompts": [
+      {
+        "user": "rockfu",
+        "avatar": "https://avatars.githubusercontent.com/u/4795415?v=4",
+        "body": "製作一個3D 立體的星球網頁，講解 初中物理的地球運動，自轉，公轉，太陽的關係，月亮關係，季節關係，日出日落，可以多個空間方式去呈現，必須可以互動，必須有講解知識點\n\n_No response_",
+        "updated_at": "2027-01-01T10:04:36Z"
+      }
+    ],
+    "updated_at": "2027-01-01T10:04:44.457Z",
+    "qr_url": "https://rockfulam.github.io/aieduhub/games/app-6/qr.png"
+  },
+  {
     "id": "app-5",
     "issue_number": 5,
     "title": "小學生讀默書工具",
