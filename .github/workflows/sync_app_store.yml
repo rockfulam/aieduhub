@@ -70,6 +70,45 @@ jobs:
             let rawCode = extractField('單頁 HTML 完整程式碼');
 
             rawCode = rawCode.replace(/^```html\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/, '').trim();
+
+            // ===== 附件上載支援 =====
+            // 用戶拖放 .html 檔案入表單欄位時，GitHub 唔會貼入原碼，
+            // 而係將檔案轉成附件連結：
+            //   [index.html](https://github.com/user-attachments/files/<id>/index.html)
+            // 欄位入面只有連結文字，必須下載附件內容先至係真正嘅作品 HTML。
+            // 只接受 github.com/user-attachments 嘅 .html/.htm 附件，避免下載任意網址。
+            const attachmentMatch = rawCode.match(/https:\/\/github\.com\/user-attachments\/files\/\d+\/[^\s)]+\.html?(?=[\s)]|$)/i);
+            if (attachmentMatch && !rawCode.toLowerCase().includes('<html')) {
+              try {
+                const resp = await fetch(attachmentMatch[0], { redirect: 'follow' });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const buf = Buffer.from(await resp.arrayBuffer());
+                if (buf.length > 5 * 1024 * 1024) throw new Error('附件超過 5MB 上限');
+                rawCode = buf.toString('utf8').trim();
+              } catch (e) {
+                core.warning('HTML 附件下載失敗：' + (e && e.message));
+                if (context.eventName === 'issues') {
+                  await github.rest.issues.createComment({
+                    owner, repo, issue_number: issueNumber,
+                    body: `⚠️ **讀唔到你上載嘅 HTML 附件，作品未有發佈。**\n\n請二選一重新提交（編輯本 Issue 後儲存即可）：\n1. 重新拖放一次 \`.html\` 檔案到「單頁 HTML 完整程式碼」欄位；或\n2. 用文字編輯器打開檔案，複製全部 HTML 原碼貼入欄位。`
+                  });
+                }
+                return; // 唔好用連結文字覆蓋已發佈嘅版本
+              }
+            }
+
+            // 欄位內容完全唔似 HTML（例如得一行連結文字）就唔好發佈垃圾頁
+            if (!rawCode.includes('<')) {
+              core.warning('「單頁 HTML 完整程式碼」欄位內容唔係 HTML，略過發佈。');
+              if (context.eventName === 'issues') {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: issueNumber,
+                  body: `⚠️ **「單頁 HTML 完整程式碼」欄位入面搵唔到 HTML，作品未有發佈。**\n\n請編輯本 Issue，將完整 HTML 原碼貼入該欄位（或拖放 \`.html\` 檔案上載），儲存後系統會自動重新發佈。`
+                });
+              }
+              return;
+            }
+
             if (!rawCode.toLowerCase().includes('<html')) {
               rawCode = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${rawCode}</body></html>`;
             }

@@ -81,7 +81,7 @@ body:
     id: html_code
     attributes:
       label: "單頁 HTML 完整程式碼"
-      description: "請直接貼上由 AI 生成的單一 HTML 檔案內容"
-      placeholder: "<!DOCTYPE html><html>...</html>"
+      description: "二選一：直接貼上由 AI 生成的單一 HTML 完整程式碼；或者把 .html 檔案拖放到這個欄位上載（系統會自動讀取附件內容發佈）"
+      placeholder: "<!DOCTYPE html><html>...</html>（或拖放 .html 檔案到這裡）"
     validations:
       required: true
