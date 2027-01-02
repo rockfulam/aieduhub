@@ -6,7 +6,7 @@
     "level": "中學",
     "subject": "物理",
     "author": "香港中學 Rock",
-    "description": "一個以真實天文幾何計算驅動的單頁互動網頁（繁體中文，初中物理程度）太陽、地球公轉軌道與二分二至位置、自轉＋公轉同時進行、晨昏線（日夜半球）、太陽直射點、月球繞地與觀察者位置",
+    "description": "一個以真實天文幾何計算驅動的單頁互動網頁（繁體中文，初中物理程度）太陽、地球公轉軌道與二分二至位置、自轉＋公轉同時進行、晨昏線（日夜半球）、太陽直射點、月球繞地與觀察者位置，此 作品使用workbuddy 生成",
     "path": "games/app-6/index.html",
     "preview_url": "https://rockfulam.github.io/aieduhub/?app=app-6",
     "raw_page_url": "https://rockfulam.github.io/aieduhub/games/app-6/index.html",
@@ -16,11 +16,17 @@
       {
         "user": "rockfu",
         "avatar": "https://avatars.githubusercontent.com/u/4795415?v=4",
-        "body": "製作一個3D 立體的星球網頁，講解 初中物理的地球運動，自轉，公轉，太陽的關係，月亮關係，季節關係，日出日落，可以多個空間方式去呈現，必須可以互動，必須有講解知識點\n\n_No response_",
-        "updated_at": "2027-01-01T10:04:36Z"
+        "body": "製作一個3D 立體的星球網頁，講解 初中物理的地球運動，自轉，公轉，太陽的關係，月亮關係，季節關係，日出日落，可以多個空間方式去呈現，必須可以互動，多角度看，必須有講解知識點\n\n_No response_",
+        "updated_at": "2027-01-02T06:18:19Z"
+      },
+      {
+        "user": "github-actions[bot]",
+        "avatar": "https://avatars.githubusercontent.com/in/15368?v=4",
+        "body": "🎉 **作品已自動發佈至香港學界 AI 教育共學平台！**\n\n- 🏫 **分類**：中學 ➔ 物理\n- 🖥️ **平台沙盒預覽與 Prompt 詳情**：[點此打開共學平台預覽](https://rockfulam.github.io/aieduhub/?app=app-6)\n- 🌐 **獨立全螢幕網頁預覽**：[點此直接開啟網頁](https://rockfulam.github.io/aieduhub/games/app-6/index.html)\n- 📂 **GitHub 源碼位置**：[查看生成的 HTML 源碼](https://github.com/rockfulam/aieduhub/blob/main/games/app-6/index.html)\n\n📱 **掃碼用手機打開來玩**：\n\n![app-6 QR](https://rockfulam.github.io/aieduhub/games/app-6/qr.png)\n\n---\n💡 想補充更多 Prompt／教學用途，歡迎在下方留言；**要下架自己的作品**，在留言輸入 `#下架`（或標題加 `[下架]`）即可。",
+        "updated_at": "2027-01-01T10:04:45Z"
       }
     ],
-    "updated_at": "2027-01-01T10:04:44.457Z",
+    "updated_at": "2027-01-02T06:18:27.185Z",
     "qr_url": "https://rockfulam.github.io/aieduhub/games/app-6/qr.png"
   },
   {
